@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=65"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "historical-gales"
+version = "0.1.0"
+description = "Detect calendar offsets in historical marine observations"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+historical-gales = "historical_gales.__main__:main"
+
+[tool.setuptools]
+packages = ["historical_gales"]
+
+[tool.setuptools.package-data]
+historical_gales = ["web/*"]

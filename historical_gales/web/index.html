@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Historical Gales · Один рейс, две даты</title><style>{{STYLE}}</style></head>
+<body id="top">
+<!-- Embedded Kurale license
+{{OFL}}
+-->
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+  <g id="point"><path d="M0 -49L6 -7L0 0L-6 -7Z" fill="#091929" stroke="currentColor" stroke-width="1.5"/>
+  <path d="M0 -49L6 -7L0 0Z" fill="currentColor"/></g>
+  <g id="rose" stroke="currentColor" fill="none">
+    <circle r="38" stroke-width="1.5"/><circle r="33" stroke-width="5" stroke-dasharray="1.2 3.12"/>
+    <circle r="28"/><g transform="scale(.68) rotate(45)"><use href="#point"/><use href="#point" transform="rotate(90)"/><use href="#point" transform="rotate(180)"/><use href="#point" transform="rotate(270)"/></g>
+    <use href="#point"/><use href="#point" transform="rotate(90)"/><use href="#point" transform="rotate(180)"/><use href="#point" transform="rotate(270)"/>
+    <circle r="5" fill="#081928"/><circle r="2" fill="currentColor"/>
+  </g>
+</defs></svg>
+<header><div class="mast">
+<a class="brand" href="#top"><svg viewBox="-52 -52 104 104" width="50" height="50" aria-hidden="true"><use href="#rose"/></svg>Historical Gales</a>
+<nav aria-label="Разделы исследования"><a href="#oscar">Oscar</a><a href="#checks">Проверка</a><a href="#roscoe">Roscoe</a><a href="#sources">Источники</a></nav></div></header>
+<main>
+<section class="intro">
+<div class="cover">
+<div class="eyebrow">Судовые журналы <i></i> Тихий океан <i></i> 1837–1838</div>
+<h1>Один рейс, <span>две даты</span></h1>
+<p>В журнале китобоя Oscar стоит <a href="#records">5 ноября 1837 года</a>. В морском архиве ICOADS те же координаты датированы 6 ноября. В марте 1838 года мы нашли тот же сдвиг на сутки.</p>
+</div></section>
+<figure id="finding" aria-labelledby="finding-title">
+<figcaption>
+<div class="eyebrow">Oscar &nbsp; / &nbsp; Остров Мауи &nbsp; / &nbsp; Октябрь 1837</div>
+<h2 id="finding-title">После стоянки сдвиг на сутки уменьшил разницу широт <em>в {{wins}} случаях из {{post_n}}</em></h2>
+<p>Мы сравнили широту из журнала с данными ICOADS за тот же день и за следующий.</p>
+</figcaption>
+<div class="charts">{{bars}}</div>
+<p class="caption">Чем короче полоса, тем меньше медианная разница широт. До стоянки тот же сдвиг увеличил расхождение в {{losses}} случаях из {{pre_n}}.</p>
+</figure>
+<div class="highlights">
+<p><a href="#checks">Поправка помогла лишь в одном рейсе ↓</a>Мы проверили {{n_scores}} серий, по очереди скрывая каждый месяц. У Oscar расхождение уменьшилось почти вдвое, у Howard выросло, у остальных не изменилось.</p>
+<p><a href="#roscoe">Ошибка из журнала попала в базу ↓</a>На Roscoe пропустили 31 июля. Мы сверили даты встреч с записями других судов и нашли в цифровом архиве все {{readable}} проверенных широт под ошибочными датами.</p>
+</div>
+<div class="ornament" aria-hidden="true">
+<svg width="50" height="38" viewBox="-24 -19 48 38" fill="none" stroke="currentColor" stroke-width="1.4">
+<g id="sabre"><path d="M-10 7Q14 -8 17 -16Q18 -9 -8 9Z" fill="currentColor"/>
+<path d="M-15 5L-6 11M-10 8L-18 15M-14 6C-22 12 -21 17 -17 15"/><circle cx="-18" cy="15" r="1.6"/></g>
+<use href="#sabre" transform="scale(-1 1)"/></svg></div>
+
+<section class="essay" id="oscar">
+<div class="eyebrow">01 &nbsp; / &nbsp; Рукопись Oscar</div>
+<h2>Когда разошлись календари</h2>
+<p>Мы искали момент сдвига по {{days}} парам наблюдений широты. Алгоритм не учитывал названия портов. До 6 октября включительно лучше всего совпадали записи с одинаковой датой. С 22 октября лучше подходила запись ICOADS на день позже.</p>
+<p>В этом промежутке <a href="https://archive.org/details/logbookofoscarba1836osca/page/n55/mode/1up">в журнале описана стоянка у Мауи</a> с 9 по 20 октября. Вклейка закрывает часть дат при выходе из порта. Определить точный день перехода мы пока не можем.</p>
+<h3 id="records">Четыре записи из журнала</h3>
+<p>4 октября координаты совпадают в один и тот же день. В ноябре и в двух мартовских записях та же пара координат встречается в архиве сутками позже.</p>
+<div class="scroll"><table aria-label="Сверка страниц Oscar и записей ICOADS"><thead><tr><th>Журнал Oscar</th><th>Координаты</th><th>Дата в ICOADS</th><th>UID</th></tr></thead><tbody>{{records}}</tbody></table></div>
+<p class="caption">Даты в первом столбце ведут к сканам. Координаты сверены до угловой минуты по исходному полю position в приложении C99. В основной таблице ICOADS градусы округлены до сотых.</p>
+<h3>Ветер тоже указывает на сдвиг</h3>
+<p>Направление ветра мы оставили для отдельной проверки. После стоянки медианный угол между записями уменьшился с {{wind_same}}° до {{wind_plus}}°. Мы сравнили {{wind_n}} пар записей. В {{wind_win}} случаях угол уменьшился, в {{wind_loss}} увеличился, ещё в {{wind_tie}} остался прежним. Все наблюдения относятся к тому же рейсу.</p>
+<p>Разница в {{post_plus}} км касается только широты. Когда известна ещё и долгота, медианное расстояние между позициями сокращается со {{pos_same}} до {{pos_plus}} км по {{pos_n}} датам. Вопрос о точности долготы остаётся открытым.</p>
+<details><summary>Сравнить все три даты для каждого показателя</summary>
+<p>В каждой строке приведены медианы. Даты отсчитываются от записи WHOI. Углы указаны в градусах, расстояния в километрах.</p>
+<div class="scroll"><table><thead><tr><th>Судно и период</th><th>Показатель</th><th>Дат</th><th>Накануне</th><th>В тот же день</th><th>Назавтра</th></tr></thead><tbody id="metrics">{{metrics}}</tbody></table></div></details>
+</section>
+<section class="essay" id="checks">
+<div class="eyebrow">02 &nbsp; / &nbsp; Проверка по месяцам</div>
+<h2>Почему нельзя сдвинуть весь рейс</h2>
+<p>До стоянки та же поправка увеличивает разницу по широте с {{pre_same}} до {{pre_plus}} км. Мы проверили, можно ли определить момент смены по части рейса и точнее сопоставить оставшиеся дни.</p>
+<p>Мы по очереди скрывали каждый месяц. По остальным выбирали лучшую постоянную поправку и отдельно разрешали модели один раз её изменить. Затем сравнивали результаты на скрытых днях.</p>
+<div class="scroll"><table aria-label="Среднее расхождение по широте на скрытых месяцах"><thead><tr><th>Китобой</th><th>Одна поправка</th><th>Со сменой</th></tr></thead><tbody id="contrast">{{contrast}}</tbody></table></div>
+<p class="caption">Средняя абсолютная разница по широте на проверочных днях. Вклад каждого дня ограничен 100 км. У остальных {{unchanged}} серий оба подхода дали одинаковый результат.</p>
+<p>У Howard сразу после выхода от Мауи осенью 1839 года виден похожий эффект. Но если скрыть ноябрь, модель перестаёт находить переход. Рукопись Howard за этот период ещё предстоит проверить.</p>
+<details><summary>Все {{n_scores}} серий и число проверочных дней</summary><div class="scroll"><table><thead><tr><th>Рейс</th><th>Дат</th><th>Одна поправка, км</th><th>Со сменой, км</th></tr></thead><tbody id="scores">{{scores}}</tbody></table></div></details>
+<details><summary>Результаты Oscar по месяцам</summary><div class="scroll"><table><thead><tr><th>Месяц</th><th>Дат</th><th>Одна поправка, км</th><th>Со сменой, км</th><th>В интервале смены</th></tr></thead><tbody id="folds">{{folds}}</tbody></table></div></details>
+<details><summary>Все {{n_gaps}} перерывов в наблюдениях</summary><p>Сравниваем окна по 30 дней с обеих сторон перерыва. В ячейках сначала указана медиана расхождения по широте в тот же день, затем на следующий день. Перерыв сам по себе не доказывает заход в порт.</p>
+<div class="scroll"><table><thead><tr><th>Судно</th><th>Первая дата после</th><th>До, км</th><th>После, км</th></tr></thead><tbody id="gaps">{{gaps}}</tbody></table></div></details>
+</section>
+<section class="essay" id="roscoe">
+<div class="eyebrow">03 &nbsp; / &nbsp; Атлантика, 1864</div>
+<h2>На Roscoe пропустили 31 июля</h2>
+<p>В <a href="https://archive.org/details/roscoebarkofnewb00rosc_2/page/n340/mode/1up">журнале Roscoe</a> за субботой 30 июля сразу следует воскресенье 1 августа. Затем 28 августа записано дважды. Всего с календарём расходятся {{anomalies}} заголовков подряд. В одном перепутан даже месяц.</p>
+<h3>Один визит, два свидетельства</h3>
+<p>В <a href="{{visit_scan}}">журнале Roscoe</a> визит капитана Хэнди датирован воскресеньем 22 августа. <a href="{{visit_other}}">В дневнике Гиффорда</a> тот же визит на Roscoe записан в воскресенье 21 августа. В 1864 году воскресенье приходилось на 21-е.</p>
+<p>Мы проверили, под какой датой широты попали в базу American Offshore Whaling Logbooks (AOWL). В {{hits}} случаях из {{readable}} совпала дата из рукописи. По восстановленным датам не совпала ни одна широта. Значит, здесь расхождение существовало уже на бумаге.</p>
+<details><summary>Хронология Roscoe и сканы журналов</summary>
+<p>Считаем дни со среды 27 июля. Даты ведут к сканам. Из заголовков со сдвигом на сутки берём читаемые широты. Допуск строго меньше 0,01°. Если на дату приходится несколько позиций, учитываем ближайшую по широте.</p>
+<div class="scroll"><table><thead><tr><th>Рукопись</th><th>Календарь</th><th>Встреча</th></tr></thead><tbody id="chronology">{{chronology}}</tbody></table></div></details>
+<p>Мы восстановили число в заголовке. Судовые сутки могли заканчиваться в полдень, поэтому для вечерней вахты календарная дата требует отдельной проверки. Попадание этих записей Roscoe в NOAA мы не подтвердили.</p>
+</section>
+<section class="essay" id="sources">
+<div class="eyebrow">04 &nbsp; / &nbsp; Источники и метод</div>
+<h2>Какой дате верить?</h2>
+<p>Для Oscar мы установили расхождение между архивами. Чтобы выяснить, кто вёл верный календарь, нужны <a href="https://newbedford.emuseum.com/objects/333165/photocopy-of-a-journal-of-the-oscar-ship-of-fairhaven-mas">второй журнал рейса</a> и исходная выписка Maury. Вносить исправления в NOAA на основании одного сравнения преждевременно.</p>
+<p>Мы сравнили расшифровки журналов <a href="https://doi.org/10.26027/DATAWJBAVU">WHOI Tier 1</a> с морскими наблюдениями <a href="https://doi.org/10.5065/D6ZS2TR3">ICOADS R3.0.0T</a>. В <a href="https://whalinghistory.org/av/logs/maury/about/">разделе Maury базы AOWL</a> координаты происходят из NOAA. Их совпадение с ICOADS ожидаемо. Для Roscoe мы использовали другой раздел AOWL, CoML.</p>
+<details><summary>Отбор рейсов и поиск границы</summary>
+<p>Из 16 пар названий мы отобрали серии с минимум 20 полными тройками и медианной разницей по широте меньше 20 км в тот же день. Такой отбор может пропустить целиком сдвинутые рейсы. У Milo для проверки хватило одного месяца. Долю ошибок во всём архиве по этой выборке оценить нельзя.</p>
+<p>Сравниваем уникальные даты с тремя соседними записями ICOADS. Для каждого показателя требуем полную тройку. Исключаем штиль из сравнения направлений. Вклад каждого отклонения широты ограничиваем при поиске перехода, с обеих сторон оставляем минимум 30 дат. Пороги 20, 50, 100 и 200 км дали одну границу у Oscar.</p>
+<p>Если проверочный день попал в промежуток между двумя датами перехода, используем середину промежутка. Соседние месяцы могут иметь общие архивные строки. Это проверка устойчивости внутри изученных рейсов.</p></details>
+<h3>Данные для повторной проверки</h3>
+<div class="downloads">{{downloads}}</div>
+</section></main>
+<footer><span>Historical Gales</span><svg viewBox="-52 -52 104 104" width="46" height="46" aria-hidden="true"><use href="#rose"/></svg><a href="#top">К началу ↑</a></footer>
+</body></html>
