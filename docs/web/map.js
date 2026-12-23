@@ -39,19 +39,19 @@ function selectDay(i) {
   slider.value=i;
   el("back").disabled=i===0;
   el("forward").disabled=i===entries.length-1;
-  el("progress").textContent=(i+1)+" из "+entries.length;
+  el("progress").textContent=(i+1)+" of "+entries.length;
   const box=el("position");
   box.replaceChildren();
   points.forEach((p,j)=>{
     const section=element(box,"div","",["original","amber","teal"][j]);
-    element(section,"span",["Журнал WHOI","ICOADS · та же дата","ICOADS · день спустя"][j]);
+    element(section,"span",["WHOI log","ICOADS · same day","ICOADS · next day"][j]);
     element(section,"strong",j?km(entries[i][j-1].position):dateText(p.date));
     element(section,"small",coordinate(p));
     if(j)element(section,"a",p.date+" · "+p.id).href="tables.html?set=icoads&q="+p.id;
   });
   el("reference").replaceChildren();
-  if(vessel.value==="Oscar")manuscript(el("reference"),"Рукопись",oscarScan(cur.day));
-  element(el("reference"),"a","Все три даты →").href="tables.html?set=observations&ship="+vessel.value+"&q="+cur.whoi;
+  if(vessel.value==="Oscar")manuscript(el("reference"),"Manuscript",oscarScan(cur.day));
+  element(el("reference"),"a","All three dates →").href="tables.html?set=observations&ship="+vessel.value+"&q="+cur.whoi;
   saveView({ship:vessel.value,day:cur.day});
   focusMap();
 }
@@ -68,7 +68,7 @@ function focusMap() {
     cx=Math.abs(wrap(+log.lon+151))>48 ? +log.lon : -151;
     cy=Math.abs(log.lat-17)>32?+log.lat:17;
   }
-  el("closeup").textContent=mode==="route"?"Сравнить вблизи":"Показать маршрут";
+  el("closeup").textContent=mode==="route"?"Zoom to positions":"Show track";
   draw();
 }
 function xy(p){return [w/2+wrap(p.lon-cx)*scale,h/2-(p.lat-cy)*scale]}
@@ -98,7 +98,7 @@ function draw(){
   }
   ctx.stroke();
   ctx.font="italic 15px Georgia";ctx.fillStyle="#dfd9b9";
-  for(const [name,lat,lon] of [["Мауи",20.8,-156.3],["Сан-Франциско",37.8,-122.4],["Таити",-17.7,-149.4],["Камчатка",56,159],["Новая Зеландия",-42,173],["Япония",36,139]]){
+  for(const [name,lat,lon] of [["Maui",20.8,-156.3],["San Francisco",37.8,-122.4],["Tahiti",-17.7,-149.4],["Kamchatka",56,159],["New Zealand",-42,173],["Japan",36,139]]){
     const [x,y]=xy({lon,lat});
     if(x<0||x+ctx.measureText(name).width+8>w-(y<175?55:0)||y<25||y>h)continue;
     ctx.fillRect(x-2,y-2,4,4);ctx.fillText(name,x+6,y-7);

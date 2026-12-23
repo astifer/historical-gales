@@ -15,7 +15,7 @@ const {pathToFileURL}=require("node:url");
       icon.setAttribute("height",80);
       const witness=document.createElement("div");
       witness.className="visit";
-      witness.innerHTML="<span>Sarah · 21 августа</span><i></i><span>Roscoe · 22 августа</span>";
+      witness.innerHTML="<span>Sarah · August 21</span><i></i><span>Roscoe · August 22</span>";
       document.body.append(witness);
     });
     await page.addStyleTag({content:`

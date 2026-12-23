@@ -1,33 +1,33 @@
-﻿ship,log_date,lat_N_deg_min,lon_W_deg_min,wind_from_reading,note_ru,source
-Marcella,1864-08-18,39°55′,39°38′,-,Точка до шторма,https://archive.org/details/NBW-1368/page/n182/mode/1up
-Marcella,1864-08-19,39°45′,39°38′,NW,Градусы восстановлены по расчетам на полях,https://archive.org/details/NBW-1368/page/n183/mode/1up
-Marcella,1864-08-20,39°54′,39°31′,-,Предположительное чтение расчетов на полях,https://archive.org/details/NBW-1368/page/n183/mode/1up
-Marcella,1864-08-27,40°07′,40°21′,NW>NE,Ветер за период с воскресенья 21-го. Позиция за 27-е.,https://archive.org/details/NBW-1368/page/n183/mode/1up
-Marcella,1864-08-28,,,-,Контакт с Sarah,https://archive.org/details/NBW-1368/page/n184/mode/1up
-Marcella,1864-08-30,40°10′,39°13′,-,Контакты с J Dawson и Napoleon,https://archive.org/details/NBW-1368/page/n184/mode/1up
-George,1864-08-20,39°40′,39°37′,NW>E,Свежий ветер затем слабый,https://archive.org/details/georgebarkofnewb00geor/page/n19/mode/1up
-George,1864-08-21,39°16′,39°43′,S>NW,Умеренный затем strong gale. Минуты долготы 43 или 48,https://archive.org/details/georgebarkofnewb00geor/page/n19/mode/1up
-George,1864-08-22,,,SW>NW,moderate gale затем шквалы,https://archive.org/details/georgebarkofnewb00geor/page/n19/mode/1up
-George,1864-08-23,39°46′,39°43′,W,moderate gale шквалы. Минуты долготы неуверенно,https://archive.org/details/georgebarkofnewb00geor/page/n19/mode/1up
-Stella,1864-08-20,40°49′,42°35′,NNW>ESE,Стихает,https://archive.org/details/stellabarkofnewb00stel_0/page/n10/mode/1up
-Stella,1864-08-21,41°06′,41°44′,ESE>SE>NW,heavy gale около 4 затем стихает,https://archive.org/details/stellabarkofnewb00stel_0/page/n10/mode/1up
-Stella,1864-08-22,,41°00′,WNW>S,Шквалы дождь затем слабый ветер,https://archive.org/details/stellabarkofnewb00stel_0/page/n11/mode/1up
-Stella,1864-08-23,40°55′,40°35′,N,fresh gales к концу суток,https://archive.org/details/stellabarkofnewb00stel_0/page/n11/mode/1up
-Stella,1864-08-24,40°53′,39°13′,NxE>S/SSW,Шквалы дождь смена ветра,https://archive.org/details/stellabarkofnewb00stel_0/page/n11/mode/1up
-Roscoe,1864-08-21,38°39′,,NW,Встреча Sarah суббота вероятно 20-го,https://archive.org/details/roscoebarkofnewb00rosc_2/page/n345/mode/1up
-Roscoe,1864-08-22,,,SE>ENE,Визит Handy воскресенье вероятно 21-го,https://archive.org/details/roscoebarkofnewb00rosc_2/page/n345/mode/1up
-Roscoe,1864-08-22,,,NW,Конец воскресенья сильный бриз,https://archive.org/details/roscoebarkofnewb00rosc_2/page/n346/mode/1up
-Roscoe,1864-08-23,39°23′,,NW,Шквалы порван парус понедельник вероятно 22-го,https://archive.org/details/roscoebarkofnewb00rosc_2/page/n346/mode/1up
-Roscoe,1864-08-24,39°37′,,NW,moderate gale вторник вероятно 23-го,https://archive.org/details/roscoebarkofnewb00rosc_2/page/n346/mode/1up
-Napoleon,1864-08-21,41°49′,,S,Зыбь и повреждение гафеля,https://archive.org/details/napoleonbarkofne00napo/page/n16/mode/1up
-Napoleon,1864-08-22,,,SW,Сильный бриз дождь,https://archive.org/details/napoleonbarkofne00napo/page/n16/mode/1up
-Napoleon,1864-08-23,,,SW,Сильная бортовая качка потеря масла,https://archive.org/details/napoleonbarkofne00napo/page/n17/mode/1up
-Napoleon,1864-08-23,,,-,Та же потеря у Cook,https://archive.org/details/KWM-151/page/n6/mode/1up
-Napoleon,1864-08-24,41°00′,,-,Долгота около 35W минуты неясны,https://archive.org/details/KWM-151/page/n6/mode/1up
-Napoleon,1864-08-24,,,SW,Сильный бриз стихает,https://archive.org/details/napoleonbarkofne00napo/page/n17/mode/1up
-Sarah,1864-08-21,,,NW,Восемь утра шторм после визита на Roscoe,https://archive.org/details/journalofboafebr00boaf/page/n96/mode/1up
-Sarah,1864-08-22,39°20′,39°07′,NW,strong gales затем слабее,https://archive.org/details/journalofboafebr00boaf/page/n96/mode/1up
-Sarah,1864-08-24,40°30′,40°00′,-,Упоминается шторм,https://archive.org/details/journalofboafebr00boaf/page/n97/mode/1up
-Sarah,1864-08-29,,,-,4 PM встреча с Marcella,https://archive.org/details/journalofboafebr00boaf/page/n98/mode/1up
-Congress,1864-08-22,,,-,Контроль у Фаяла дождь сильный бриз,https://archive.org/details/logbookofcongres00unse/page/n22/mode/1up
-Congress,1864-08-23,38°28′,,-,Контроль у Фаяла сильное волнение,https://archive.org/details/logbookofcongres00unse/page/n22/mode/1up
+﻿ship,log_date,lat_N_deg_min,lon_W_deg_min,wind_from_reading,note_en,source
+Marcella,1864-08-18,39°55′,39°38′,-,Position before the storm,https://archive.org/details/NBW-1368/page/n182/mode/1up
+Marcella,1864-08-19,39°45′,39°38′,NW,Degrees inferred from calculations in the margin,https://archive.org/details/NBW-1368/page/n183/mode/1up
+Marcella,1864-08-20,39°54′,39°31′,-,Tentative reading of calculations in the margin,https://archive.org/details/NBW-1368/page/n183/mode/1up
+Marcella,1864-08-27,40°07′,40°21′,NW>NE,Wind since Sunday the 21st. Position for the 27th.,https://archive.org/details/NBW-1368/page/n183/mode/1up
+Marcella,1864-08-28,,,-,Contact with Sarah,https://archive.org/details/NBW-1368/page/n184/mode/1up
+Marcella,1864-08-30,40°10′,39°13′,-,Contact with J Dawson and Napoleon,https://archive.org/details/NBW-1368/page/n184/mode/1up
+George,1864-08-20,39°40′,39°37′,NW>E,Fresh breeze then light winds,https://archive.org/details/georgebarkofnewb00geor/page/n19/mode/1up
+George,1864-08-21,39°16′,39°43′,S>NW,Moderate wind then strong gale. Longitude minutes 43 or 48,https://archive.org/details/georgebarkofnewb00geor/page/n19/mode/1up
+George,1864-08-22,,,SW>NW,Moderate gale then squalls,https://archive.org/details/georgebarkofnewb00geor/page/n19/mode/1up
+George,1864-08-23,39°46′,39°43′,W,Moderate gale with squalls. Longitude minutes uncertain,https://archive.org/details/georgebarkofnewb00geor/page/n19/mode/1up
+Stella,1864-08-20,40°49′,42°35′,NNW>ESE,Wind easing,https://archive.org/details/stellabarkofnewb00stel_0/page/n10/mode/1up
+Stella,1864-08-21,41°06′,41°44′,ESE>SE>NW,Heavy gale around 4 then easing,https://archive.org/details/stellabarkofnewb00stel_0/page/n10/mode/1up
+Stella,1864-08-22,,41°00′,WNW>S,Squalls and rain then light winds,https://archive.org/details/stellabarkofnewb00stel_0/page/n11/mode/1up
+Stella,1864-08-23,40°55′,40°35′,N,Fresh gales late in the day,https://archive.org/details/stellabarkofnewb00stel_0/page/n11/mode/1up
+Stella,1864-08-24,40°53′,39°13′,NxE>S/SSW,Rain squalls and a wind shift,https://archive.org/details/stellabarkofnewb00stel_0/page/n11/mode/1up
+Roscoe,1864-08-21,38°39′,,NW,Encounter with Sarah on Saturday probably the 20th,https://archive.org/details/roscoebarkofnewb00rosc_2/page/n345/mode/1up
+Roscoe,1864-08-22,,,SE>ENE,Handy’s visit on Sunday probably the 21st,https://archive.org/details/roscoebarkofnewb00rosc_2/page/n345/mode/1up
+Roscoe,1864-08-22,,,NW,Strong breeze late on Sunday,https://archive.org/details/roscoebarkofnewb00rosc_2/page/n346/mode/1up
+Roscoe,1864-08-23,39°23′,,NW,Squalls and a torn sail on Monday probably the 22nd,https://archive.org/details/roscoebarkofnewb00rosc_2/page/n346/mode/1up
+Roscoe,1864-08-24,39°37′,,NW,Moderate gale on Tuesday probably the 23rd,https://archive.org/details/roscoebarkofnewb00rosc_2/page/n346/mode/1up
+Napoleon,1864-08-21,41°49′,,S,Swell and damage to the gaff,https://archive.org/details/napoleonbarkofne00napo/page/n16/mode/1up
+Napoleon,1864-08-22,,,SW,Strong breeze and rain,https://archive.org/details/napoleonbarkofne00napo/page/n16/mode/1up
+Napoleon,1864-08-23,,,SW,Heavy rolling and loss of oil,https://archive.org/details/napoleonbarkofne00napo/page/n17/mode/1up
+Napoleon,1864-08-23,,,-,Cook records the same loss,https://archive.org/details/KWM-151/page/n6/mode/1up
+Napoleon,1864-08-24,41°00′,,-,Longitude near 35° W. Minutes unclear,https://archive.org/details/KWM-151/page/n6/mode/1up
+Napoleon,1864-08-24,,,SW,Strong breeze easing,https://archive.org/details/napoleonbarkofne00napo/page/n17/mode/1up
+Sarah,1864-08-21,,,NW,Gale at 8 a.m. after the visit to Roscoe,https://archive.org/details/journalofboafebr00boaf/page/n96/mode/1up
+Sarah,1864-08-22,39°20′,39°07′,NW,Strong gales then easing,https://archive.org/details/journalofboafebr00boaf/page/n96/mode/1up
+Sarah,1864-08-24,40°30′,40°00′,-,Mentions a storm,https://archive.org/details/journalofboafebr00boaf/page/n97/mode/1up
+Sarah,1864-08-29,,,-,Encounter with Marcella at 4 p.m.,https://archive.org/details/journalofboafebr00boaf/page/n98/mode/1up
+Congress,1864-08-22,,,-,Check near Faial. Rain and a strong breeze,https://archive.org/details/logbookofcongres00unse/page/n22/mode/1up
+Congress,1864-08-23,38°28′,,-,Check near Faial. Heavy seas,https://archive.org/details/logbookofcongres00unse/page/n22/mode/1up

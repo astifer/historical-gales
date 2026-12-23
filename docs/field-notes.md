@@ -1,95 +1,95 @@
-# Что случилось у Мауи
+# What happened off Maui?
 
-Китобой Oscar вышел из Лахайны осенью 1837 года. До захода в порт широты в судовом журнале и морском архиве ICOADS лучше всего совпадали день в день. После выхода чаще подходили записи за следующий день.
+The whaler Oscar sailed from Lahaina in the fall of 1837. Before the port call, the log and the marine archive ICOADS agreed most closely on same-day latitudes. After departure, the next day’s records usually fit better.
 
-Два года спустя от того же острова ушёл Howard. В его записях мы заметили похожий сдвиг. Можно ли объяснить всё стоянкой?
+Two years later, the Howard left the same island. We spotted a similar shift in its records. Could the stop explain it?
 
-## Где расходятся записи Oscar
+## Where the Oscar records diverge
 
-В начале октября координаты в журнале и архиве стоят под одной датой. В ноябре они расходятся на сутки. В марте следующего года разница всё ещё видна.
+In early October the same coordinates appear under the same date in both sources. By November they’re a day apart. The difference persists into March of the following year.
 
 <details>
-<summary>Четыре даты из журнала и соответствующие записи ICOADS</summary>
+<summary>Four log dates and their ICOADS counterparts</summary>
 
-| Скан и подпись | Позиция в градусах и минутах | Число в ICOADS | UID |
+| Scan and heading | Position in degrees and minutes | ICOADS date | UID |
 |---|---|---|---|
-| [4 октября 1837](https://archive.org/details/logbookofoscarba1836osca/page/n54/mode/1up) | 21°19′ N, 153°09′ W | 4 октября | 008W9T |
-| [5 ноября 1837](https://archive.org/details/logbookofoscarba1836osca/page/n56/mode/1up) | 34°26′ N, 141°24′ W | 6 ноября | 008XLS |
-| [13 марта 1838](https://archive.org/details/logbookofoscarba1836osca/page/n70/mode/1up) | 4°57′ S, 133°46′ W | 14 марта | 00941Y |
-| [14 марта 1838](https://archive.org/details/logbookofoscarba1836osca/page/n70/mode/1up) | 6°02′ S, 135°13′ W | 15 марта | 00943V |
+| [October 4, 1837](https://archive.org/details/logbookofoscarba1836osca/page/n54/mode/1up) | 21°19′ N, 153°09′ W | October 4 | 008W9T |
+| [November 5, 1837](https://archive.org/details/logbookofoscarba1836osca/page/n56/mode/1up) | 34°26′ N, 141°24′ W | November 6 | 008XLS |
+| [March 13, 1838](https://archive.org/details/logbookofoscarba1836osca/page/n70/mode/1up) | 4°57′ S, 133°46′ W | March 14 | 00941Y |
+| [March 14, 1838](https://archive.org/details/logbookofoscarba1836osca/page/n70/mode/1up) | 6°02′ S, 135°13′ W | March 15 | 00943V |
 
-Позиции здесь сравниваются с полем position, сохранившим минуты. В координатах основного поля они округлены. По [описанию второго журнала](https://newbedford.emuseum.com/objects/333165/photocopy-of-a-journal-of-the-oscar-ship-of-fairhaven-mas) часть рейса отражена и в иной рукописи. Её страницы и исходную выписку Maury сверить не удалось. В [журнале n55](https://archive.org/details/logbookofoscarba1836osca/page/n55/mode/1up) текст о стоянке с 9 по 20 октября и вклейка, которая закрывает несколько чисел при выходе. Поэтому точное число перехода не установлено. Смотрите также [18 дат вручную](../data/oscar_dates.csv) и [документацию о времени](sources.md).
+We compared the manuscript with the position field, which preserves minutes. The core coordinates are rounded. A [second log description](https://newbedford.emuseum.com/objects/333165/photocopy-of-a-journal-of-the-oscar-ship-of-fairhaven-mas) indicates that another manuscript covers part of the voyage. We haven’t checked its pages or the original Maury abstract. [Scan n55](https://archive.org/details/logbookofoscarba1836osca/page/n55/mode/1up) describes the October 9–20 stop. A pasted insert covers several dates around departure, leaving the exact day of the change uncertain. See also [18 manual checks](../data/oscar_dates.csv) and [time conventions](sources.md).
 
 </details>
 
 <details>
-<summary>Как мы узнали судно и откуда взялись координаты</summary>
+<summary>Identifying the ship and tracing the coordinates</summary>
 
-[Рейс AV11021](https://github.com/dmoul/american-whaling/blob/46be9bec8a354b1ec5cc45e790c0c73c070110e9/data/AmericanOffshoreWhalingVoyages/voyages_20211020.txt), капитан Daggett. В [ICOADS](https://doi.org/10.5065/D6ZS2TR3) с 1 октября 1836 по 6 ноября 1838 года получена 681 запись OSCAR. У всех 681 коллекция US Maury (DCK 701, SID 69), капитан DAGGETT. Даты в приложении C99 и основной части IMMA совпали в 681 из 681. В 680 однозначных сопоставлениях по дню с AOWL позиции различались менее чем на 2 км. Это ожидаемо по [истории составления AOWL](https://whalinghistory.org/av/logs/maury/about/). Сведения о китах добавлялись к координатам и погоде NOAA. Сравнение с [WHOI](https://doi.org/10.26027/DATAWJBAVU) и рукописью проверяет другую линию происхождения данных. WHOI и рукопись тоже зависимы.
+[Voyage AV11021](https://github.com/dmoul/american-whaling/blob/46be9bec8a354b1ec5cc45e790c0c73c070110e9/data/AmericanOffshoreWhalingVoyages/voyages_20211020.txt), Captain Daggett. We found 681 OSCAR records in [ICOADS](https://doi.org/10.5065/D6ZS2TR3) from October 1, 1836 through November 6, 1838. All 681 belong to US Maury (DCK 701, SID 69), captain DAGGETT. In all 681 the C99 and IMMA core dates agree. All 680 unambiguous daily matches with AOWL lie within 2 km. The [history of AOWL](https://whalinghistory.org/av/logs/maury/about/) explains why. Compilers added whale data to NOAA coordinates and weather. Comparing these records with [WHOI](https://doi.org/10.26027/DATAWJBAVU) and the manuscript checks a different source chain. WHOI and the manuscript are themselves related.
 
-Время и давление в проверенных строках Oscar отсутствуют. Эти данные о ветре не могли сами служить наблюдениями давления для 20CRv3. Влияние на конкретный климатический продукт не измерено.
+The Oscar rows we checked lack time and pressure. These wind records could not themselves supply pressure observations to 20CRv3. We haven’t measured the effect on any specific climate product.
 
 </details>
 
-## Когда начался сдвиг
+## When did the shift begin?
 
-Мы искали переход по одним лишь широтам, без названий портов. Получился промежуток между 6 и 22 октября. В журнале как раз на эти дни пришлась стоянка. Часть дат при выходе из порта закрывает вклейка.
+We searched using latitude alone, without port names. The result was an interval from October 6 to 22. The log places the stop inside that interval. An insert covers some dates around departure.
 
-Затем мы сравнили направление ветра. Здесь тоже лучше подошли записи ICOADS за следующий день. Но это всё ещё записи одного рейса. Чтобы выяснить, какая дата верна, нужен другой свидетель.
+Then we compared wind direction. The next day’s ICOADS entries fit better here too. These records still come from one voyage. To tell which date is right, we need another witness.
 
 <details>
-<summary>Как мы сравнивали широту, обе координаты и ветер</summary>
+<summary>Comparing latitude, full positions and wind</summary>
 
-Для каждого дня WHOI с широтой взяли строки того же судна из ICOADS за день до, в этот день и за день после. Оставили только полные тройки. Одинаковое множество дат для всех трёх вариантов устраняет выигрыш за счёт пропусков. Отклонение по широте в километрах равно модулю разницы в градусах × 111,195. Долгота у китобоев часто отсутствует. Широту проще было оценить по полуденному солнцу.
+For every WHOI day with latitude we took ICOADS rows for the same ship on the previous, same and following day. We kept complete triplets so missing data could give no offset an advantage. Latitude distance in kilometers equals the absolute difference in degrees × 111.195. Whalers often omitted longitude. The noon sun made latitude easier to estimate.
 
-В 342 сопоставимых датах перебрали одну границу, по 30 или более точек с каждой стороны, и все девять сочетаний сдвигов −1, 0, +1 на двух участках. Минимизировали сумму отклонений, обрезая каждое сверху для устойчивости к грубым опискам. При четырёх порогах 20, 50, 100 и 200 км один и тот же оптимум. До 6 октября включительно совпадает та же дата, с 22 октября нужна строка ICOADS на сутки позже. Внутри промежутка нет полных троек с широтой. В самом ICOADS между 8 и 20 октября разрыв, после которого в C99 появляется LAHINIA. Устойчивость к порогу проверена на тех же данных, независимой выборки для оценки частоты нет.
+Across 342 comparable dates we tried every single split with at least 30 points on each side and all nine combinations of −1, 0 and +1 day. We minimized the sum of absolute differences, capping each term to limit the influence of transcription errors. Caps of 20, 50, 100 and 200 km all gave the same optimum. Same-day matches win through October 6, then the following day in ICOADS wins from October 22. No complete latitude triplets fall in between. ICOADS itself has a gap between October 8 and 20, after which LAHINIA appears in C99. We tested sensitivity to the cap on the same data. We have no independent sample for estimating prevalence.
 
-| Сравнение по Oscar | Число дат | ICOADS на день раньше | Тот же день | На день позже |
+| Oscar comparison | Dates | ICOADS day before | Same day | Day after |
 |---|---:|---:|---:|---:|
-| Широта до стоянки, км | 257 | 68,57 | **3,34** | 61,16 |
-| Широта после, км | 85 | 70,05 | 46,33 | **0,37** |
-| Обе координаты после, км | 55 | 230,10 | 116,31 | **49,76** |
-| Направление ветра до, градусы | 175 | 45 | 22,5 | 22,5 |
-| Направление ветра после, градусы | 36 | 22,75 | 23 | **0,5** |
+| Latitude before stop, km | 257 | 68.57 | **3.34** | 61.16 |
+| Latitude after stop, km | 85 | 70.05 | 46.33 | **0.37** |
+| Full position after stop, km | 55 | 230.10 | 116.31 | **49.76** |
+| Wind direction before stop, degrees | 175 | 45 | 22.5 | 22.5 |
+| Wind direction after stop, degrees | 36 | 22.75 | 23 | **0.5** |
 
-Медианы по каждой строке. Для широты после стоянки 77 улучшений, шесть ухудшений и две ничьи. Для полных позиций 45 улучшений, десять ухудшений. Ветер в выборе границы не участвовал. Для него считали меньший угол по окружности, исключили штиль и пропуски. После стоянки 16 улучшений, шесть ухудшений, 14 ничьих. Направления записаны с округлением до румбов, даты зависимы, вахты могут различаться. На данных того же судна это дополнительная проверка, без претензии на независимую репликацию. Очень малое различие широт не означает совпадения полных координат.
+Each row gives medians. After the stop, latitude improved on 77 dates, worsened on six and tied on two. Full positions improved on 45 and worsened on ten. We kept wind out of the split search. We used the smaller angle between directions, excluding calms and missing values. After the stop, 16 improved, six worsened and 14 tied. Compass points round off directions, dates are dependent and watches can differ. Wind gives us an additional check aboard the same ship. Independent replication would require another source. Close latitudes can still mask large distances between positions.
 
 </details>
 
-## А что у Howard?
+## What about the Howard?
 
-Осенью сдвиг на сутки действительно помог. Зато весной того же года Howard тоже уходил от Мауи, и тогда лучше совпадали исходные даты. Так было и у Vineyard. Одного захода в порт для объяснения мало.
+A one-day shift helped in the fall. Yet when the Howard left Maui that spring, the original dates matched better. The same was true of the Vineyard. A port call alone doesn’t explain the shift.
 
-По Howard мы пока сравнили только цифровые записи. Стоит проверить, как на судне считали дни в порту и в море, а заодно выяснить, из какого журнала составитель брал даты.
+So far we’ve checked only digital records for the Howard. We need to see how the crew counted days in port and at sea, and which log the compiler used for the dates.
 
 <details>
-<summary>Другие выходы от Мауи и проверка по линии перемены дат</summary>
+<summary>Other departures from Maui and a check against the date line</summary>
 
-Для 1800–1849 годов в DCK 701 искали точное совпадение имени с журналами WHOI, не менее 20 полных троек. Получили 16 серий. Одного имени недостаточно, встречаются одноимённые суда. Для отбора правдоподобных совпадений оставили десять серий с медианной разницей широт в тот же день менее 20 км. Такой фильтр может пропустить полностью сдвинутые рейсы. Сравнили 30-дневные окна до и после перерывов между записями ICOADS в 5–36 суток, с одним капитаном и минимум шестью тройками с каждой стороны. Прошли 40 перерывов у восьми серий. Перерыв сам по себе не доказывает остановку в порту. Порог и окна выбраны в ходе разведочного анализа. Часть окон перекрывается.
+We searched DCK 701 for 1800–1849 for exact WHOI ship names with at least 20 complete triplets. That gave us 16 series. Ships can share a name. To select plausible matches, we kept ten series with a median same-day latitude difference under 20 km. This can exclude voyages shifted throughout. We compared 30-day windows around gaps of 5–36 days in ICOADS, requiring the same captain and at least six triplets per side. We found 40 qualifying gaps in eight series. A gap alone cannot establish a port call. We chose the threshold and windows during exploration. Some windows overlap.
 
-В трёх случаях выигрывал тот же день до разрыва и следующий после него, если сравнивать эти два варианта. У Howard в феврале 1839 года разница после перерыва невелика, 24,09 против 18,16 км. Два самых сильных случая связаны с октябрьским выходом от Мауи. На тех же судах и в том же регионе есть контрпримеры.
+In three cases, comparing just same day and next day, the same day won before the gap and the next day won after it. On the Howard in February 1839, the difference after the gap was modest, 24.09 versus 18.16 km. The two strongest cases followed October departures from Maui. The same ships and region also give us counterexamples.
 
-| Серия и возобновление наблюдений | Дат до / после | До, тот же / следующий день, км | После, тот же / следующий день, км |
+| Series and first day back | Dates before / after | Before, same / next day, km | After, same / next day, km |
 |---|---:|---:|---:|
-| Oscar, 20 октября 1837 | 25 / 16 | 1,85 / 61,53 | 45,03 / **2,04** |
-| Howard, 29 октября 1839 | 15 / 22 | 0,37 / 114,53 | 57,27 / **0,37** |
-| Howard, 22 апреля 1839 | 24 / 23 | 4,08 / 88,21 | **0,37** / 18,90 |
-| Vineyard, 31 марта 1845, район Мауи | 18 / 23 | 0,37 / 87,10 | **0,37** / 131,95 |
+| Oscar, October 20, 1837 | 25 / 16 | 1.85 / 61.53 | 45.03 / **2.04** |
+| Howard, October 29, 1839 | 15 / 22 | 0.37 / 114.53 | 57.27 / **0.37** |
+| Howard, April 22, 1839 | 24 / 23 | 4.08 / 88.21 | **0.37** / 18.90 |
+| Vineyard, March 31, 1845, near Maui | 18 / 23 | 0.37 / 87.10 | **0.37** / 131.95 |
 
-Howard, капитан Wm. Worth. У WHOI 31 октября 1839 стоит 14°45′ N, у ICOADS 1 ноября 14,75° N, UID 009Y7F. Следующая широта 12°37′ N тоже совпадает со следующим днём (009Y9N). Из 22 полных троек 18 лучше согласуются после сдвига. Первый переход через 180° в этом окне по ICOADS между 24 и 25 ноября. Даже при отсечке 19 ноября улучшились 14 из 15 случаев. Для Howard сравнивались цифровые данные, оригинал не подтверждён. Обобщение на осенние выходы требует новой контрольной группы. Возможны переход между портовым и морским счётом, поправка давно накопленной разницы после пересечения 180°, иной журнал или перенос даты составителем выписки. Совпадение числа в двух полях ICOADS ограничивает поиск причины этапами до или во время создания дополнительной записи.
+Howard, Captain Wm. Worth. WHOI gives 14°45′ N on October 31, 1839. ICOADS gives 14.75° N on November 1, UID 009Y7F. The next latitude, 12°37′ N, also matches the next day (009Y9N). Shifting improves 18 of 22 complete triplets. The first 180° crossing in this ICOADS window falls between November 24 and 25. Even stopping at November 19, 14 of 15 improve. We compared digital data for the Howard and haven’t verified the original. Generalizing to fall departures requires fresh controls. Possibilities include a switch between port and sea time, a delayed adjustment after crossing 180°, a different log or a change by the abstract compiler. Agreement between two ICOADS date fields points us toward stages before or during creation of the attachment.
 
 </details>
 
-## Как повторить проверку
+## Reproduce the check
 
-Для текущего расчёта достаточно команды `python3 -m historical_gales build` из корня проекта. Условия отбора и проверку по месяцам мы описали в [методике](method.md).
+Run `python3 -m historical_gales build` from the project root. See [methods](method.md) for selection criteria and monthly validation.
 
 <details>
-<summary>Как воспроизвести первую версию анализа</summary>
+<summary>Reproduce the first analysis</summary>
 
-Распакуйте [первую версию исследования](logbook-dates.zip). В папке `gale2eye-dates/oscar` по очереди запустите через Python скрипты `check.py`, `screen.py` и `ports.py`. В архиве есть нужные выборки. Для повторения извлечения положите сюда [архив ICOADS](https://data.gdex.ucar.edu/d548000/imma1_r3.0.0t/IMMA1_R3.0.0T_1800-1849.tar) под именем early.tar, SHA-256 4cc8822373ac1f27cbf12df1047a8e4071d3fb91fadfe4a9ae91ea3621790f35, и [полный Tier 1 WHOI](https://dataverse.whoi.edu/api/access/datafile/19276) под именем full_wind.tsv. Источники и права на выборки приведены в соседних главах. Код разбирает конкретные строки коллекции 701 и не предназначен для других форматов.
+Extract the [first version of the study](logbook-dates.zip). In `gale2eye-dates/oscar` run `check.py`, `screen.py` and `ports.py` in order with Python. The archive includes the extracts. To repeat extraction, save the [ICOADS archive](https://data.gdex.ucar.edu/d548000/imma1_r3.0.0t/IMMA1_R3.0.0T_1800-1849.tar) here as early.tar, SHA-256 4cc8822373ac1f27cbf12df1047a8e4071d3fb91fadfe4a9ae91ea3621790f35, and [full WHOI Tier 1](https://dataverse.whoi.edu/api/access/datafile/19276) as full_wind.tsv. Other sections document sources and usage rights. The parser targets specific records in collection 701. Check it before using other formats.
 
-* oscar.imma, oscar.csv — исходная выборка и разобранные поля. comparison.csv — все сопоставления, lag.csv — сводка по датам. vs_aowl.csv — сравнение с AOWL.
-* screen_input.csv и tracks.csv — наблюдения для поиска и цифровые траектории. screen.csv — отбор имён. breaks.csv — результаты перебора границы, gaps.csv — все 40 перерывов.
+* oscar.imma and oscar.csv contain the extract and parsed fields. comparison.csv holds all matches, lag.csv summarizes offsets and vs_aowl.csv compares AOWL.
+* screen_input.csv and tracks.csv contain observations for screening and digital tracks. screen.csv lists name matches, breaks.csv the split search results and gaps.csv all 40 gaps.
 
 </details>

@@ -13,27 +13,27 @@ SOURCE = ROOT / "historical_gales" / "web"
 ASSETS = ("style.css", "gale.webp", "deck.webp", "latin.woff2", "cyrillic.woff2", "OFL.txt")
 BASE = "https://astifer.github.io/historical-gales/"
 NAV = {
-    "index": "История",
-    "calendar": "Календарь",
-    "map": "Маршруты",
-    "storm": "Шторм",
-    "tables": "Таблицы",
+    "index": "Story",
+    "calendar": "Calendar",
+    "map": "Tracks",
+    "storm": "Storm",
+    "tables": "Tables",
 }
 DATA = {
-    "roscoe": "Календарь Roscoe",
-    "observations": "Пары наблюдений",
-    "cases": "Сравнение дат",
-    "validation": "Проверка по рейсам",
-    "holdout": "Проверка по месяцам",
-    "breaks": "Смена датировки",
-    "gaps": "Перерывы в записях",
-    "screen": "Отбор рейсов",
-    "logbooks-1864": "Шторм 1864 года",
-    "chronology": "Рукопись Roscoe",
-    "aowl_20250916": "Архив AOWL",
-    "oscar_dates": "Рукопись Oscar",
-    "whoi": "Наблюдения WHOI",
-    "icoads": "Наблюдения ICOADS",
+    "roscoe": "Roscoe’s calendar",
+    "observations": "Paired observations",
+    "cases": "Date comparisons",
+    "validation": "Voyage validation",
+    "holdout": "Monthly validation",
+    "breaks": "Date shifts",
+    "gaps": "Observation gaps",
+    "screen": "Voyage screening",
+    "logbooks-1864": "The 1864 storm",
+    "chronology": "Roscoe manuscript",
+    "aowl_20250916": "AOWL archive",
+    "oscar_dates": "Oscar manuscript",
+    "whoi": "WHOI observations",
+    "icoads": "ICOADS observations",
 }
 
 
@@ -67,8 +67,8 @@ def home(article):
     body = body.replace(
         "</div></section>",
         """
-<div class="actions"><a href="calendar.html">Сверить даты <span>→</span></a>
-<a href="map.html">Открыть карту</a></div>
+<div class="actions"><a href="calendar.html">Compare dates <span>→</span></a>
+<a href="map.html">Open map</a></div>
 </div></section>""",
         1,
     )
@@ -78,13 +78,13 @@ def home(article):
         at = body.index("<details", body.index('id="' + section + '"'))
         body = body[:at] + '<p class="more">' + html + "</p>\n" + body[at:]
 
-    add("calendar", '<a href="calendar.html">Разобрать календарь Roscoe →</a>')
-    add("oscar", '<a href="map.html">Сравнить позиции на карте →</a>')
-    add("checks", '<a href="tables.html?set=validation">Проверить все рейсы →</a>')
+    add("calendar", '<a href="calendar.html">Explore Roscoe’s calendar →</a>')
+    add("oscar", '<a href="map.html">Compare positions on the map →</a>')
+    add("checks", '<a href="tables.html?set=validation">Check all voyages →</a>')
     body = body.replace(
-        "<details><summary>Скачать таблицы в CSV</summary>",
-        '<p class="more"><a href="tables.html">Все таблицы и исходные данные →</a></p>\n'
-        "<details><summary>Скачать таблицы в CSV</summary>",
+        "<details><summary>Download the CSV tables</summary>",
+        '<p class="more"><a href="tables.html">All tables and source data →</a></p>\n'
+        "<details><summary>Download the CSV tables</summary>",
     )
     body = re.sub(
         r'download="([a-z]+\.csv)" href="data:[^"]+"',
@@ -94,10 +94,10 @@ def home(article):
     return (
         body
         + """
-<section class="essay"><div class="eyebrow">Ещё одно расследование</div>
-<h2>Был ли это глаз урагана?</h2>
-<p>В августе 1864 года на двух китобоях записали штормовой ветер с противоположных сторон. А между ними на Marco Polo дважды отметили штиль.</p>
-<p class="more"><a href="storm.html">Посмотреть, куда двигался шторм →</a></p>
+<section class="essay"><div class="eyebrow">Another investigation</div>
+<h2>Was it the eye of a hurricane?</h2>
+<p>In August 1864, two whalers reported gale winds from opposite directions. Between them, the Marco Polo recorded two spells of calm.</p>
+<p class="more"><a href="storm.html">Follow the storm →</a></p>
 </section>"""
     )
 
@@ -124,15 +124,15 @@ def storm():
     text = text[:start] + text[end:]
     at = text.index("</article>")
     text = text[:at] + figure + text[at:]
-    text = text.replace("<h2>Что видно на карте</h2>", "")
-    legend = re.search("<p>Светлые стрелки.*?</p>", text)[0]
+    text = text.replace("<h2>Reading the map</h2>", "")
+    legend = re.search("<p>Light arrows.*?</p>", text)[0]
     text = text.replace(legend, "").replace(
         '<div class="weather">', '<div class="weather">' + legend
     )
     script = raw[raw.index("<script>") : raw.index("</script>") + 9]
     return (
         text
-        + '<p class="more"><a href="tables.html?set=logbooks-1864">Наблюдения со сканами журналов →</a></p>'
+        + '<p class="more"><a href="tables.html?set=logbooks-1864">Observations and logbook scans →</a></p>'
         + script
     )
 
@@ -162,21 +162,21 @@ def build():
             content = (SOURCE / (key + ".html")).read_text(encoding="utf-8")
             content += '<script src="web/records.js"></script><script src="web/shared.js"></script>'
             content += f'<script src="web/{key}.js"></script>'
-        title = "Куда исчезло 31 июля?" if key == "index" else label
+        title = "Where did July 31 go?" if key == "index" else label
         page = f"""<!doctype html>
 <!-- Generated by scripts/pages.py. Edit docs/web/ or historical_gales/web/. -->
-<html lang="ru"><head><meta charset="utf-8">
+<html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title} · Historical Gales</title>
-<meta name="description" content="Как мы нашли потерянные сутки в судовых журналах XIX века. Записи моряков, маршруты китобоев и карта шторма 1864 года.">
+<meta name="description" content="How we tracked down a missing day in 19th-century logbooks. Explore the sailors’ accounts, whaling routes and a map of the 1864 storm.">
 <meta property="og:image" content="{BASE}cover.png">
 <link rel="stylesheet" href="web/style.css"><link rel="stylesheet" href="web/pages.css">
 </head><body id="top" class="page-{key}">
-{logo}<nav aria-label="Исследование">{''.join(menu)}</nav></div></header>
+{logo}<nav aria-label="Research">{''.join(menu)}</nav></div></header>
 <main>{content}</main>
 <footer><a href="https://github.com/astifer/historical-gales">GitHub ↗</a>
-<a href="https://github.com/astifer/historical-gales/blob/main/docs/method.md">Методика ↗</a>
-<a href="reports/index.html" download>Скачать статью</a><a href="#top">Наверх ↑</a></footer>
+<a href="https://github.com/astifer/historical-gales/blob/main/docs/method.md">Methods ↗</a>
+<a href="reports/index.html" download>Download article</a><a href="#top">Back to top ↑</a></footer>
 </body></html>
 """
         (SITE / (key + ".html")).write_text(page, encoding="utf-8")

@@ -11,11 +11,7 @@ WEB = Path(__file__).parent / "web"
 
 
 def number(value):
-    return f"{value:.2f}".replace(".", ",")
-
-
-def date_label(iso):
-    return ".".join(iso.split("-")[::-1])
+    return f"{value:.2f}"
 
 
 def row(*cells, outcome=""):
@@ -30,14 +26,14 @@ def uri(path, mime):
 def comparisons(pre, post):
     # Use a shared scale so the four distances can be compared visually.
     scale = max(r[k] for r in (pre, post) for k in ("same", "plus"))
-    for title, data in (("До стоянки", pre), ("После стоянки", post)):
-        yield f'<div><h3>{title} <small>· {data["n"]} дат</small></h3>'
-        for key, name in (("same", "Та же дата"), ("plus", "День спустя")):
+    for title, data in (("Before the stop", pre), ("After the stop", post)):
+        yield f'<div><h3>{title} <small>· {data["n"]} dates</small></h3>'
+        for key, name in (("same", "Same day"), ("plus", "Next day")):
             value = data[key]
             yield (
                 f'<div class="bar {key}">{name}<span aria-hidden="true">'
                 f'<i style="width:{100*value/scale:.3f}%"></i></span>'
-                f"<b>{number(value)} км</b></div>"
+                f"<b>{number(value)} km</b></div>"
             )
         yield "</div>"
 
@@ -55,8 +51,8 @@ def manuscript(oscar):
         obs = matches[day].archive[1 + offset]
         url = f"https://archive.org/details/logbookofoscarba1836osca/page/n{scan}/mode/1up"
         yield (
-            f'<tr><td><a href="{url}">{date_label(day)} ↗</a></td>'
-            f"<td>{position}</td><td>{obs.day:%d.%m.%Y}</td><td>{escape(obs.uid)}</td></tr>"
+            f'<tr><td><a href="{url}">{day} ↗</a></td>'
+            f"<td>{position}</td><td>{obs.day:%Y-%m-%d}</td><td>{escape(obs.uid)}</td></tr>"
         )
 
 
@@ -77,10 +73,10 @@ def roscoe(heads):
 
     chronology = []
     for r in heads:
-        written = scan_link(r["scan"], date_label(r["written"]))
-        other = scan_link(r["other"], "Второй журнал")
+        written = scan_link(r["scan"], r["written"])
+        other = scan_link(r["other"], "Other log")
         chronology.append(
-            f'<tr><td>{written}</td><td>{date_label(r["inferred"])}</td><td>{other}</td></tr>'
+            f'<tr><td>{written}</td><td>{r["inferred"]}</td><td>{other}</td></tr>'
         )
     return dict(
         readable=len(readable),
@@ -99,9 +95,9 @@ def render(out, summary, oscar, validation, windows, heads, cases):
         for ship, title, start, end in cases
     }
     metrics = {
-        "latitude": "Широта, км",
-        "position": "Позиция, км",
-        "direction": "Ветер, °",
+        "latitude": "Latitude, km",
+        "position": "Position, km",
+        "direction": "Wind, °",
     }
     results = {(s["voyage"], s["start"], s["metric"]): s for s in summary}
     ship = cases[0][0]
@@ -131,8 +127,8 @@ def render(out, summary, oscar, validation, windows, heads, cases):
         pos_n=position["n"],
         pos_same=number(position["same"]),
         pos_plus=number(position["plus"]),
-        wind_same=number(wind["same"]).removesuffix(",00"),
-        wind_plus=number(wind["plus"]).rstrip("0").rstrip(","),
+        wind_same=number(wind["same"]).removesuffix(".00"),
+        wind_plus=number(wind["plus"]).rstrip("0").rstrip("."),
         wind_n=wind["n"],
         wind_win=wind["better"],
         wind_loss=wind["worse"],
@@ -159,8 +155,8 @@ def render(out, summary, oscar, validation, windows, heads, cases):
         contrast="".join(
             row(
                 s["voyage"].split()[0],
-                number(s["constant"]) + " км",
-                number(s["fit"]) + " км",
+                number(s["constant"]) + " km",
+                number(s["fit"]) + " km",
                 outcome="better" if s["fit"] < s["constant"] else "worse",
             )
             for s in scores
@@ -181,7 +177,7 @@ def render(out, summary, oscar, validation, windows, heads, cases):
         gaps="".join(
             row(
                 g["voyage"].split()[0],
-                g["first"].strftime("%d.%m.%Y"),
+                g["first"].isoformat(),
                 number(g["pre_same"]) + " / " + number(g["pre_plus"]),
                 number(g["post_same"]) + " / " + number(g["post_plus"]),
             )
@@ -192,14 +188,14 @@ def render(out, summary, oscar, validation, windows, heads, cases):
         downloads="".join(
             f'<a download="{file}.csv" href="{uri(out/(file+".csv"),"text/csv")}">{label} ↓</a>'
             for file, label in [
-                ("observations", "Пары записей"),
-                ("cases", "Медианы"),
-                ("breaks", "Границы сдвига"),
-                ("validation", "Рейсы"),
-                ("holdout", "Месяцы"),
-                ("gaps", "Перерывы"),
-                ("screen", "Отбор"),
-                ("roscoe", "Журнал Roscoe"),
+                ("observations", "Paired entries"),
+                ("cases", "Medians"),
+                ("breaks", "Change points"),
+                ("validation", "Voyages"),
+                ("holdout", "Months"),
+                ("gaps", "Gaps"),
+                ("screen", "Screening"),
+                ("roscoe", "Roscoe log"),
             ]
         ),
     )

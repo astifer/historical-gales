@@ -13,10 +13,10 @@ from .validation import leave_month_out, summarize
 OSCAR = "Oscar (Bark) 1836-1838"
 HOWARD = "Howard (Ship) 1838-1841"
 CASES = [
-    (OSCAR, "После стоянки", "1837-10-20", "1838-03-30"),
-    (OSCAR, "До стоянки", "1836-10-01", "1837-10-08"),
-    (HOWARD, "Осенний выход", "1839-10-29", "1839-11-27"),
-    (HOWARD, "Весенний выход", "1839-04-22", "1839-05-21"),
+    (OSCAR, "After the stop", "1837-10-20", "1838-03-30"),
+    (OSCAR, "Before the stop", "1836-10-01", "1837-10-08"),
+    (HOWARD, "Fall departure", "1839-10-29", "1839-11-27"),
+    (HOWARD, "Spring departure", "1839-04-22", "1839-05-21"),
 ]
 METRICS = ("latitude", "position", "direction")
 

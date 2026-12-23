@@ -1,52 +1,52 @@
 "use strict";
 const descriptions = {
-  roscoe:"Слева дата из рукописи, справа восстановленный день. Разница дана в сутках. Разница широт указана в градусах.",
-  observations:"Для каждой записи WHOI у нас три даты ICOADS. Сдвиг +1 означает следующий день в ICOADS. Пустое поле означает, что для сравнения не хватает данных.",
-  cases:"Медианная разница между источниками. Для широты и расстояния используем километры, для направления ветра — градусы. Счётчики сравнивают следующий день с исходным.",
-  validation:"Средняя разница широт на отложенных днях, в километрах. Вклад каждого дня ограничен 100 км.",
-  holdout:"Каждый месяц по очереди исключали из расчёта. В последних столбцах суммы отклонений по дням. Для среднего разделите сумму на число дат.",
-  breaks:"Как меняется сдвиг в течение рейса. Пустые даты означают, что лучше оставить одну поправку. В таблицу вошли и суда, у которых совпало только название.",
-  gaps:"Сравнение широт за 30 дней до и после перерыва. Перерыв сам по себе не подтверждает заход в порт.",
-  screen:"Первичная проверка названий. Совпадение имени не гарантирует, что мы нашли один и тот же корабль. Разница широт дана в километрах.",
-  "logbooks-1864":"Свидетельства шторма в Северной Атлантике. Даты оставлены так, как их записали моряки.",
-  chronology:"Расшифровка журнала Roscoe. Широта DDMM записана в градусах и минутах. Разность широт дана в десятичных градусах.",
-  aowl_20250916:"Записи Roscoe из American Offshore Whaling Logbooks. Версия от 16 сентября 2025 года.",
-  oscar_dates:"Что мы прочитали на страницах Oscar и какие широты нашли в архиве AOWL.",
-  whoi:"Наблюдения WHOI Tier 1. Координаты в десятичных градусах. Ветер показывает, откуда он дул.",
-  icoads:"Коллекция US Maury, ICOADS. Долгота к западу от Гринвича отрицательная. Дата C99 взята из приложения к записи."
+  roscoe:"The manuscript date is on the left and the reconstructed date on the right. Date differences are in days, latitude differences in degrees.",
+  observations:"Each WHOI entry has three ICOADS dates. A +1 offset selects the following day in ICOADS. Blank cells indicate missing data for that comparison.",
+  cases:"Median differences between sources, in kilometers for latitude and distance and degrees for wind direction. Counts compare the following day with the same day.",
+  validation:"Mean latitude difference in kilometers on held-out days. Each day contributes at most 100 km.",
+  holdout:"We left out one month at a time. The final columns sum the daily differences. Divide each sum by the number of dates for the mean.",
+  breaks:"Changes in date offset during a voyage. Blank dates favor a fixed offset. Some ships in this table share only a name.",
+  gaps:"Latitudes in the 30 days on either side of each gap. A gap alone cannot establish a port call.",
+  screen:"Initial name screening. Two ships can share a name. Latitude differences are in kilometers.",
+  "logbooks-1864":"Accounts of the North Atlantic storm. Dates appear as the sailors wrote them.",
+  chronology:"Roscoe transcription. DDMM gives latitude in degrees and minutes. Latitude differences are in decimal degrees.",
+  aowl_20250916:"Roscoe records from American Offshore Whaling Logbooks, September 16, 2025 release.",
+  oscar_dates:"Our readings of the Oscar manuscript and the latitudes we found in AOWL.",
+  whoi:"WHOI Tier 1 observations. Coordinates are in decimal degrees. Wind direction indicates where the wind came from.",
+  icoads:"US Maury collection, ICOADS. Longitudes west of Greenwich are negative. The C99 date comes from the record attachment."
 };
 const headings={
-  voyage:"Рейс",written:"Журнал",inferred:"Календарь",weekday:"День недели",delta:"Разница, сут.",ddmm:"Широта DDMM",written_error:"По журналу, °",inferred_error:"По календарю, °",note:"Событие",scan:"Скан",other:"Другое судно",
-  day:"Дата WHOI",whoi:"ID WHOI",lag:"Сдвиг, сут.",archive_day:"Дата ICOADS",uid:"UID",latitude:"Широта, км",position:"Расстояние, км",direction:"Ветер, °",
-  start:"Начало",end:"Конец",metric:"Показатель",n:"Дат",minus:"Накануне",same:"Тот же день",plus:"Назавтра",better:"Ближе",worse:"Дальше",
-  months:"Месяцев",ambiguous:"В интервале смены",raw:"Без поправки",constant:"Постоянная",fit:"Со сменой",month:"Месяц",before:"До, сут.",after:"После, сут.",last:"Последняя до",first:"Первая после",
-  raw_median:"Медиана до",fit_median:"Медиана после",raw_loss:"Сумма до",constant_loss:"Сумма с поправкой",fit_loss:"Сумма со сменой",cap:"Порог, км",constant_cost:"Сумма с поправкой",cost:"Сумма по модели",
-  captain:"Капитан",port:"Порт",selected:"В выборке",ship:"Судно",log_date:"Дата в журнале",lat_N_deg_min:"Широта N",lon_W_deg_min:"Долгота W",wind_from_reading:"Ветер",note_ru:"Запись",source:"Источник",
-  hand_weekday:"День недели",hand_date:"В журнале",inferred_heading:"По календарю",delta_days:"Сдвиг, сут.",hand_lat_ddmm:"Широта DDMM",match_note:"Событие",crosscheck:"Второй журнал",
-  sequence:"Номер",date:"Дата",lat:"Широта",lon:"Долгота",encounter:"Встреча",species:"Вид",id:"ID",wind:"Ветер, °",attached_date:"Дата C99",
-  context_date:"Дата",scan_n:"Страница",weekday_read:"В журнале",weekday_expected:"По календарю",latitude_read:"Широта",aowl_same:"AOWL в этот день",aowl_next:"AOWL назавтра"
+  voyage:"Voyage",written:"Log",inferred:"Calendar",weekday:"Weekday",delta:"Difference, days",ddmm:"Latitude DDMM",written_error:"Log error, °",inferred_error:"Calendar error, °",note:"Event",scan:"Scan",other:"Other ship",
+  day:"WHOI date",whoi:"ID WHOI",lag:"Offset, days",archive_day:"ICOADS date",uid:"UID",latitude:"Latitude, km",position:"Distance, km",direction:"Wind, °",
+  start:"Start",end:"End",metric:"Measure",n:"Dates",minus:"Day before",same:"Same day",plus:"Day after",better:"Closer",worse:"Farther",
+  months:"Months",ambiguous:"In transition interval",raw:"Unadjusted",constant:"Fixed offset",fit:"One change allowed",month:"Month",before:"Before, days",after:"After, days",last:"Last before",first:"First after",
+  raw_median:"Original median",fit_median:"Fitted median",raw_loss:"Original sum",constant_loss:"Fixed offset sum",fit_loss:"Fitted sum",cap:"Cap, km",constant_cost:"Fixed offset sum",cost:"Model sum",
+  captain:"Captain",port:"Port",selected:"Selected",ship:"Ship",log_date:"Log date",lat_N_deg_min:"Latitude N",lon_W_deg_min:"Longitude W",wind_from_reading:"Wind",note_en:"Notes",source:"Source",
+  hand_weekday:"Weekday",hand_date:"Log",inferred_heading:"Calendar",delta_days:"Offset, days",hand_lat_ddmm:"Latitude DDMM",match_note:"Event",crosscheck:"Other log",
+  sequence:"Sequence",date:"Date",lat:"Latitude",lon:"Longitude",encounter:"Encounter",species:"Species",id:"ID",wind:"Wind, °",attached_date:"C99 date",
+  context_date:"Date",scan_n:"Scan",weekday_read:"Log",weekday_expected:"Calendar",latitude_read:"Latitude",aowl_same:"AOWL same day",aowl_next:"AOWL next day"
 };
-for (const [name,title] of [["pre","До"],["post","После"]]) {
+for (const [name,title] of [["pre","Before"],["post","After"]]) {
   for (const key of ["n","minus","same","plus","better","worse"]) headings[name+"_"+key]=title+" · "+headings[key];
 }
-for(const [name,title] of [["hand","Журнал"],["inferred","Календарь"]]) {
-  for (const [suffix,label] of [["seq","№"],["lat","широта"],["abs_error_deg","разница, °"]])
+for(const [name,title] of [["hand","Log"],["inferred","Calendar"]]) {
+  for (const [suffix,label] of [["seq","No."],["lat","latitude"],["abs_error_deg","difference, °"]])
     headings[name+"_date_"+suffix]=title+" · "+label;
 }
-const labels={latitude:"Широта, км",position:"Расстояние, км",direction:"Ветер, °",True:"Да",False:"Нет",Sun:"Вс",Mon:"Пн",Tue:"Вт",Wed:"Ср",Thu:"Чт",Fri:"Пт",Sat:"Сб"};
+const labels={latitude:"Latitude, km",position:"Distance, km",direction:"Wind, °",True:"Yes",False:"No",Sun:"Sun",Mon:"Mon",Tue:"Tue",Wed:"Wed",Thu:"Thu",Fri:"Fri",Sat:"Sat"};
 const display=value=>Object.hasOwn(labels,value)?labels[value]:value;
 const shipName=s=>s.split(" (")[0];
 const size=25;
 const chooser=el("dataset"), filter=el("ship"), search=el("query"), sheet=document.querySelector(".sheet");
 for(const [id,t] of Object.entries(catalog)) chooser.add(new Option(t.title,id));
-const collate=new Intl.Collator("ru",{numeric:true});
+const collate=new Intl.Collator("en",{numeric:true});
 let data, fields, shipIndex, rows, page, order, reverse;
 function setup(init=false) {
   data=catalog[chooser.value];
   fields=data.fields;
   shipIndex=fields.findIndex(key=>key==="voyage"||key==="ship");
   const ships=shipIndex<0?[]:[...new Set(data.rows.map(r=>shipName(r[shipIndex])))].sort();
-  filter.replaceChildren(new Option("Все суда",""),...ships.map(s=>new Option(s,s)));
+  filter.replaceChildren(new Option("All ships",""),...ships.map(s=>new Option(s,s)));
   el("ship-label").hidden=ships.length<2;
   if(init && ships.includes(params.get("ship"))) filter.value=params.get("ship");
   search.value=init?params.get("q")||"":"";
@@ -91,8 +91,8 @@ function render(target) {
     row.forEach((v,i)=>{
       const key=fields[i];
       const td=element(tr,"td","");
-      if (v.startsWith("https://archive.org/")) manuscript(td,"Открыть",v);
-      else if (key==="scan_n") manuscript(td,"Лист "+v,oscarScan(obj.context_date));
+      if (v.startsWith("https://archive.org/")) manuscript(td,"Open",v);
+      else if (key==="scan_n") manuscript(td,"Scan "+v,oscarScan(obj.context_date));
       else if (key==="inferred"||key==="inferred_heading") element(td,"a",v).href="calendar.html?day="+v;
       else if (key==="day"&&obj.position) element(td,"a",v).href="map.html?ship="+shipName(obj.voyage)+"&day="+v;
       else if (key==="uid") element(td,"a",v).href="tables.html?set=icoads&q="+encodeURIComponent(v);
@@ -103,8 +103,8 @@ function render(target) {
       }
     });
   }
-  if(!rows.length) element(element(body,"tr",""),"td","Совпадений нет. Попробуйте другой запрос.").colSpan=fields.length;
-  el("found").textContent="Найдено строк · "+rows.length.toLocaleString("ru-RU")+" из "+data.rows.length.toLocaleString("ru-RU");
+  if(!rows.length) element(element(body,"tr",""),"td","No matches. Try another search.").colSpan=fields.length;
+  el("found").textContent="Rows · "+rows.length.toLocaleString("en-US")+" of "+data.rows.length.toLocaleString("en-US");
   el("counter").textContent=(page+1)+" / "+pages;
   el("prev").disabled=page===0;
   el("next").disabled=page+1===pages;

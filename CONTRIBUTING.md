@@ -1,63 +1,63 @@
-# Как проверить ещё один судовой журнал
+# How to check another ship’s log
 
-Допустим, в журнале и в архиве совпадают координаты, а даты расходятся на день. Сначала проверьте, тот ли это корабль. У двух судов могло быть одно имя, а две базы могли получить координаты из одной выписки.
+Suppose the coordinates match in a log and an archive, but the dates differ by a day. First check the ship’s identity. Two ships could share a name, and two databases could draw their coordinates from the same abstract.
 
-## Что сохранить
+## What to keep
 
-Запишите название судна, имя капитана, рейс и даты. Укажите, откуда взялась каждая цифровая копия. Если обе восходят к одной выписке, считайте их одним свидетельством.
+Record the ship, captain, voyage and dates. Trace the source of each digital copy. Count two copies of the same abstract as one piece of evidence.
 
-Оставьте дату из журнала в отдельном поле. Приложите ссылки на страницы до перерыва, во время него и после. Отметьте, где почерк трудно разобрать и в какой час на судне могли начинаться новые сутки.
+Keep the date as written in a separate field. Link to pages before, during and after the gap. Flag uncertain readings and note when the ship’s day may have started.
 
-## Как проверить догадку
+## Test your idea
 
-Подготовьте [две таблицы](data/README.md) и запустите команду из корня проекта.
+Prepare [two tables](data/README.md) and run this command from the project root.
 
 ```sh
 python3 -m historical_gales audit log.csv archive.csv --out build/candidate
 ```
 
-В `screen.csv` проверьте, какие рейсы удалось сопоставить. В `breaks.csv` посмотрите, где меняется сдвиг. Для поиска перерывов заполните столбец `captain` в `archive.csv`. Программа ищет перерывы только между записями с одним и тем же капитаном.
+Check `screen.csv` for matched voyages and `breaks.csv` for changes in offset. To find gaps, fill in `captain` in `archive.csv`. The program looks for gaps only between records with the same captain.
 
-Найдите участок, где поправка не должна помогать. Приведите другое возможное объяснение и укажите, что опровергло бы вашу версию. Для проверки даты особенно полезны записи о встрече на другом судне или портовые документы.
+Find a stretch where the adjustment should fail. Give an alternative explanation and say what would disprove yours. Another ship’s account of an encounter or a port record can be especially useful for checking a date.
 
-Исходные даты оставьте как есть. Проверьте, разрешают ли условия использования публиковать данные.
+Keep the original dates intact. Check that the terms of use allow you to publish the data.
 
 <details>
-<summary>Как обновить выборку и пересобрать отчёт</summary>
+<summary>Update the sample and rebuild the report</summary>
 
-Если меняете эталонные файлы, объясните, почему изменились контрольные суммы, и обновите тесты.
+If you change the reference files, explain the new checksums and update the tests.
 
 ```sh
 make test build
 ```
 
-Страница в `reports` собирается из кода в `historical_gales` и файлов в `data`. Текст и стили находятся в `historical_gales/web`. Числа, ссылки на сканы и CSV добавляет `historical_gales/article.py`. Команда `build` не меняет материалы в `docs`.
+The page in `reports` uses code from `historical_gales` and files from `data`. Edit the text and styles in `historical_gales/web`. The renderer in `historical_gales/article.py` inserts numbers, scan links and CSVs. The `build` command leaves `docs` untouched.
 
 </details>
 
 <details>
-<summary>Как проверить страницу и обновить снимки</summary>
+<summary>Check the page and refresh the screenshots</summary>
 
-Для браузерной проверки нужны Node.js, Playwright и Chromium. Если модуль установлен отдельно, укажите путь к нему в `PLAYWRIGHT_PATH`.
+Browser checks require Node.js, Playwright and Chromium. If you installed the module separately, set `PLAYWRIGHT_PATH` to its location.
 
 ```sh
 mkdir -p build
 SCREENSHOTS=1 node tests/browser.cjs
 ```
 
-Тест открывает локальный HTML без сети при ширине 1280, 390 и 320 пикселей. Проверьте снимки в `build`, прежде чем копировать их в `docs`. Для проверки без снимков достаточно `node tests/browser.cjs`.
+The test opens the local HTML offline at widths of 1280, 390 and 320 pixels. Inspect the screenshots in `build` before copying them to `docs`. To skip screenshots, run `node tests/browser.cjs`.
 
 </details>
 
-## Как обновить сайт
+## Update the site
 
-`make pages` пересчитывает отчёты, а затем собирает пять страниц в `docs/`. Откройте `docs/index.html` двойным щелчком. Папку `docs/` можно перенести целиком и просматривать сайт без сервера.
+`make pages` recomputes the reports and builds five pages in `docs/`. Double-click `docs/index.html` to open the site. You can move the whole `docs/` directory and browse it without a server.
 
-- Главную собираем из `reports/index.html`. Правьте текст в `historical_gales/web/index.html`.
-- Исходник карты шторма и её статья лежат в `docs/storm-1864.html`.
-- Шаблоны календаря, маршрутов и таблиц лежат в `historical_gales/web/`. Скрипты страниц, карта берегов и `pages.css` лежат в `docs/web/`.
-- При сборке `scripts/pages.py` копирует общие стили, изображения и шрифты в `docs/web/`, а статью для скачивания в `docs/reports/`. По списку `DATA` он копирует CSV в `docs/data/` и `docs/reports/` и собирает `docs/web/records.js`. Если удаляете таблицу из списка, уберите и её опубликованную копию.
+- The home page comes from `reports/index.html`. Edit the text in `historical_gales/web/index.html`.
+- The storm map and its article share a source file, `docs/storm-1864.html`.
+- The calendar, tracks and tables use templates in `historical_gales/web/`. Page scripts, coastline data and `pages.css` live in `docs/web/`.
+- During the build, `scripts/pages.py` copies shared styles, images and fonts to `docs/web/` and the downloadable article to `docs/reports/`. It uses the `DATA` list to copy CSVs into `docs/data/` and `docs/reports/` and build `docs/web/records.js`. When removing a table from the list, remove its public copy too.
 
-Перед выпуском проверьте сайт командой `node tests/pages.cjs`. Тест использует Playwright, подставляет локальные файлы по пути `/historical-gales/` и проходит по ссылкам между картой, таблицами и календарём. Команда `node scripts/cover.cjs` обновляет обложку README из оформления сайта.
+Before release, run `node tests/pages.cjs`. This Playwright test serves local files under `/historical-gales/` and follows links between the map, tables and calendar. Run `node scripts/cover.cjs` to render the README banner from the site design.
 
-Для [GitHub Pages](https://github.com/astifer/historical-gales/settings/pages) источник публикации — **Deploy from a branch**, ветка `main`, каталог `/docs`. Файл `docs/.nojekyll` отключает обработку Jekyll. На сайте доступны только файлы из `docs/`. Адрес главной страницы — [astifer.github.io/historical-gales/](https://astifer.github.io/historical-gales/).
+For [GitHub Pages](https://github.com/astifer/historical-gales/settings/pages), select **Deploy from a branch**, branch `main`, directory `/docs`. The file `docs/.nojekyll` disables Jekyll processing. Only files under `docs/` appear on the site. The home page is [astifer.github.io/historical-gales/](https://astifer.github.io/historical-gales/).

@@ -1,56 +1,56 @@
-# Как устроена страница Historical Gales
+# Designing Historical Gales
 
-Начинаем с короткой истории. На Roscoe и Sarah описали один визит и записали разные числа. Читатель видит обе записи рядом и может сам сверить их с календарём.
+We open with a short story. People on the Roscoe and the Sarah described the same visit under different dates. Readers can see both accounts side by side and check them against the calendar.
 
-Дальше показываем, как мы проверили догадку. У Oscar сравниваем две части рейса на одной шкале. У Howard объясняем, почему тот же способ дал сбой. Сканы, таблицы и расчёты открываются под тем выводом, к которому относятся.
+Then we show how we tested the idea. For the Oscar, we compare two stretches of the voyage on a common scale. For the Howard, we explain where the same approach failed. Scans, tables and calculations expand beneath the finding they support.
 
-## Обложка
+## Cover
 
-На широком экране корабль остаётся справа от текста, на телефоне он над заголовком. Парусник в шторме мы создали с помощью генерации изображений. По этой иллюстрации нельзя судить о внешнем виде Roscoe или о погоде в тот день.
+On wide screens the ship sits to the right of the text. On phones it sits above the headline. We generated the illustration of a ship in a storm. It tells us nothing about the appearance of the Roscoe or the weather that day.
 
 <details>
-<summary>Откуда взялись свет, роза ветров и скрещённые сабли</summary>
+<summary>Inspiration for the lighting, compass rose and crossed sabers</summary>
 
-- [Иван Айвазовский, «Буря на море лунной ночью»](https://commons.wikimedia.org/wiki/File:Storm_at_Sea_on_a_Moonlit_Night_(Aivazovsky).jpg). Для обложки важен переход от чернильных теней к холодному свету на гребнях волн.
-- [Портоланы Библиотеки Конгресса](https://guides.loc.gov/nautical-charts/portolan-charts). Отсюда взяты мотив розы ветров, тонкие линии и деления по краю шкал.
-- [The Art of Piracy](https://www.seaofthieves.com/news/presenting-the-art-of-piracy). Лёгкий приключенческий акцент дают латунные детали и пара скрещённых сабель в разделителе. Рисунки компаса и сабель выполнены в SVG специально для страницы.
+- [Ivan Aivazovsky, Storm at Sea on a Moonlit Night](https://commons.wikimedia.org/wiki/File:Storm_at_Sea_on_a_Moonlit_Night_(Aivazovsky).jpg). The cover borrows the transition from inky shadows to cold light on the wave crests.
+- [Library of Congress portolan charts](https://guides.loc.gov/nautical-charts/portolan-charts) inspired the compass rose, fine lines and scale markings.
+- [The Art of Piracy](https://www.seaofthieves.com/news/presenting-the-art-of-piracy). Brass details and a pair of crossed sabers in the divider hint at adventure. We drew the compass and sabers in SVG for this page.
 
 </details>
 
-## Текст и графики
+## Type and charts
 
-Заголовки набираем шрифтом Kurale, основной текст — Georgia. Для подписей и таблиц берём системный шрифт. Рядом с цветной полосой всегда ставим число и подпись. Сначала показываем исходную дату, затем сдвинутую.
+We set headings in Kurale and body text in Georgia. Captions and tables use the system font. Each colored bar has a number and a label. We show the original date first, followed by the shifted date.
 
 <details>
-<summary>Шрифты, текстура дерева и лицензии</summary>
+<summary>Fonts, wood texture and licenses</summary>
 
-- [Poly Haven, Weathered Planks](https://polyhaven.com/a/weathered_planks), [CC0](https://polyhaven.com/license). Карта цвета 1K сохранена в WebP под именем deck.webp. Текстуру дерева лучше всего видно в верхней полосе навигации и за графиком.
-- [Kurale](https://fonts.google.com/specimen/Kurale) для заголовков, начертание 400 с кириллицей и латиницей. Локальные WOFF2 из [Fontsource](https://fontsource.org/fonts/kurale). [SIL Open Font License](historical_gales/web/OFL.txt) включена в автономный HTML.
+- [Poly Haven, Weathered Planks](https://polyhaven.com/a/weathered_planks), [CC0](https://polyhaven.com/license). We saved the 1K color map as deck.webp. The grain shows most clearly in the navigation bar and behind the chart.
+- [Kurale](https://fonts.google.com/specimen/Kurale) for headings, weight 400, with Latin and Cyrillic subsets. Local WOFF2 files from [Fontsource](https://fontsource.org/fonts/kurale). The standalone HTML includes the [SIL Open Font License](historical_gales/web/OFL.txt).
 
 </details>
 
 <details>
-<summary>Цвета страницы и подписей</summary>
+<summary>Page and label colors</summary>
 
-| Роль | Цвет |
+| Role | Color |
 |---|---|
-| Ночное море | `#04111e` |
-| Светлый текст | `#d8e3e9` |
-| Заголовки | `#fff1d7` |
-| Латунь и выделение вывода | `#ebc17d` |
-| Исходная дата | `#f5ae67` |
-| Сдвинутая дата | `#76dedb` |
+| Night sea | `#04111e` |
+| Light text | `#d8e3e9` |
+| Headings | `#fff1d7` |
+| Brass and highlighted findings | `#ebc17d` |
+| Original date | `#f5ae67` |
+| Shifted date | `#76dedb` |
 
-Цвета задаём в CSS. Поверх графиков текстуру не кладём.
+CSS sets the colors. We keep textures clear of chart marks.
 
 </details>
 
-## Проверка после сборки
+## After the build
 
-Команда `make build` собирает страницу в один файл `reports/index.html`. Откройте его без сети и проверьте, загрузились ли шрифты, обложка и таблицы. [Как сделать снимки на разных экранах](CONTRIBUTING.md).
+`make build` produces a single file, `reports/index.html`. Open it offline and check the fonts, cover and tables. [Capture screenshots at different widths](CONTRIBUTING.md).
 
-## Карта маршрутов
+## Track map
 
-Контуры берегов взяты из [Natural Earth, Land 1:50m](https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/), общественное достояние. В `docs/web/land.js` хранятся кольца полигонов [ne_50m_land.geojson](https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_50m_land.geojson) с координатами, округлёнными до тысячной градуса.
+The coastline comes from [Natural Earth, Land 1:50m](https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/), in the public domain. The file `docs/web/land.js` stores polygon rings from [ne_50m_land.geojson](https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_50m_land.geojson) with coordinates rounded to 0.001°.
 
-На карте долгота и широта отложены по линейным шкалам. Тонкая линия соединяет только соседние дни одного судна в ICOADS. Выделенные точки показывают положение из журнала и две архивные позиции. Расстояния берём из расчёта по большой окружности, поскольку проекция искажает масштаб.
+The map uses linear longitude and latitude scales. A thin line connects consecutive days for the same ship in ICOADS. Highlighted points show the logged position and two archive positions. We use great-circle distances because the projection distorts scale.

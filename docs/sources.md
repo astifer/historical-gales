@@ -1,50 +1,50 @@
-# Какой дате верить у Oscar?
+# Which date should we trust for the Oscar?
 
-В ноябрьских записях Oscar есть координаты, но нет часа наблюдения. Можно ли объяснить лишние сутки переводом судового времени в гринвичское?
+The November entries give the Oscar’s coordinates but no observation hour. Could conversion from ship time to Greenwich time account for the extra day?
 
-Мы проверили два возможных часа наблюдения на долготе судна. И утром, и в полдень дата по Гринвичу осталась бы той же. Во сколько на самом деле сняли показания, мы не знаем.
+We tried two possible observation times at the ship’s longitude. Both morning and noon would fall on the same date in Greenwich. We don’t know when the crew actually took the readings.
 
 <details>
-<summary>Ноябрьская выгрузка NOAA и пример расчёта</summary>
+<summary>November NOAA extract and an example calculation</summary>
 
-В [выгрузке NOAA за ноябрь](https://www.ncei.noaa.gov/thredds/dodsC/international-comprehensive-ocean-atmosphere-dataset-icoads/monthly/ICOADS_R3.0.0_d183711_c20230502.nc.ascii?date,HR,lat,lon,ID,D,W,SLP,DCK,SID,UID) OSCAR встречается 24 раза, с 1 по 23 и 30 ноября. Все строки относятся к коллекции US Maury, DCK 701, SID 69. Везде отсутствуют час и давление. В первой строке UID 008XDT, дата 18371101, 32,70° с. ш., 144,82° з. д. При таком диапазоне долгот и 09 утра, и полдень местного солнечного времени попали бы в тот же календарный день по Гринвичу. Это расчёт чувствительности, час конкретного наблюдения неизвестен.
+The [November NOAA extract](https://www.ncei.noaa.gov/thredds/dodsC/international-comprehensive-ocean-atmosphere-dataset-icoads/monthly/ICOADS_R3.0.0_d183711_c20230502.nc.ascii?date,HR,lat,lon,ID,D,W,SLP,DCK,SID,UID) contains 24 OSCAR entries, November 1–23 and 30. All belong to US Maury, DCK 701, SID 69. All lack hour and pressure. The first row is UID 008XDT, date 18371101, 32.70° N, 144.82° W. Across these longitudes both 9 a.m. and noon local solar time would fall on the same calendar day at Greenwich. This is a sensitivity check. The actual hour is unknown.
 
 </details>
 
-## Когда на корабле начинался новый день
+## When did a new day start aboard ship?
 
-На море день могли отсчитывать от полудня. Тогда после полудня на борту уже писали завтрашнее число. Утром счёт на берегу и в море снова совпадал.
+At sea, a day could begin at noon. In the afternoon the crew would already write tomorrow’s date. By morning the ship and shore calendars would agree again.
 
-Есть и другая возможность. После пересечения линии перемены дат на кораблях иногда меняли число с опозданием. Чтобы проверить эту версию, придётся восстановить более ранний маршрут Oscar.
+Another possibility is a delayed date change after crossing the date line. To test that, we need to trace the Oscar’s earlier route.
 
 <details>
-<summary>Что об этом пишут Джо Элмс и метеорологи KNMI</summary>
+<summary>What Joe Elms and KNMI meteorologists wrote</summary>
 
-1. [Joe D. Elms, Digitizing U.S. Historical Marine Collections, §2.1](https://www.ncei.noaa.gov/sites/default/files/2025-08/Preparation%20on%20Historical%20Marine%20Data%20and%20Metadata.pdf#page=20) описал план бета-версии. Для суточной сводки предложили ориентироваться на час измерения температуры, часто 09 утра, и ветер за последнюю часть суток с 04 до полудня. Автор прямо обсуждает два способа начала суток. Порядок пересмотра дат конкретного рейса из статьи установить нельзя.
-2. [KNMI, таблица 2](https://cdn.knmi.nl/knmi/pdf/bibliotheek/knmipubDIV/HISKLIM/HISKLIM_11.pdf#page=16) показывает, что морской заголовок на день опережает гражданское число после полудня, утром и в полдень они совпадают. [§3.5](https://cdn.knmi.nl/knmi/pdf/bibliotheek/knmipubDIV/HISKLIM/HISKLIM_11.pdf#page=15) упоминает исторические задержки смены даты при пересечении 180°. Для оценки этого эффекта нужна история рейса до ноября.
+1. [Joe D. Elms, Digitizing U.S. Historical Marine Collections, §2.1](https://www.ncei.noaa.gov/sites/default/files/2025-08/Preparation%20on%20Historical%20Marine%20Data%20and%20Metadata.pdf#page=20) described a beta plan. The daily summary would use the temperature reading time, often 9 a.m., and wind from the last part of the day, 4 a.m. to noon. Elms explicitly discusses two ways to start the day. The paper cannot tell us how compilers reviewed dates for a particular voyage.
+2. [KNMI, table 2](https://cdn.knmi.nl/knmi/pdf/bibliotheek/knmipubDIV/HISKLIM/HISKLIM_11.pdf#page=16) shows the nautical heading one day ahead of the civil date after noon. They agree in the morning and at noon. [§3.5](https://cdn.knmi.nl/knmi/pdf/bibliotheek/knmipubDIV/HISKLIM/HISKLIM_11.pdf#page=15) mentions historical delays in changing dates at 180°. Assessing that effect requires the voyage history before November.
 
 </details>
 
-## Почему совпадения двух баз мало
+## Why agreement between two databases falls short
 
-В разделе Maury базы AOWL координаты взяли из файлов NOAA. Если в них уже стояла неверная дата, она могла перейти в обе базы. Даже проверка курса и скорости не всегда выявит такую ошибку. Если сдвинуть целый отрезок рейса, путь между соседними точками останется прежним.
+The Maury section of AOWL took its coordinates from NOAA files. A wrong date there could pass into both databases. Even speed and course checks can miss such a mistake. Shift a whole segment and the path between consecutive points stays the same.
 
 <details>
-<summary>Происхождение координат и поля ICOADS</summary>
+<summary>Coordinate sources and ICOADS fields</summary>
 
-- [Whaling History, о данных Maury](https://whalinghistory.org/av/logs/maury/about/) сообщает, что сведения о китах добавлялись к файлам NOAA с координатами и погодой. Совпадение дат координат в этих коллекциях проверяет распространение одной записи. Для независимой проверки календаря нужен другой источник.
-- [IMMA1, стр. 48–49](https://rainbow.ldeo.columbia.edu/~alexeyk/ICOADS/R3.0/docs/R3.0-imma1.pdf#page=48) задаёт поля даты и часа в UTC. TI указывает точность времени. По нему нельзя судить о правильности исходной календарной даты.
-- В [списках DCK](https://rainbow.ldeo.columbia.edu/~alexeyk/ICOADS/R3.0/docs/R3.0-imma1.pdf#page=63) и [SID](https://rainbow.ldeo.columbia.edu/~alexeyk/ICOADS/R3.0/docs/R3.0-imma1.pdf#page=70) кодам 701 и 69 соответствует US Maury Collection. [Флаг TC](https://rainbow.ldeo.columbia.edu/~alexeyk/ICOADS/R3.0/docs/R3.0-imma1.pdf#page=75) для этой коллекции означает проверку пути внешним поставщиком. Целый отрезок сдвинутых дат может сохранять правдоподобную скорость и курс.
+- [Whaling History on Maury data](https://whalinghistory.org/av/logs/maury/about/) explains that compilers added whale information to NOAA files containing coordinates and weather. Agreement on position dates traces the same record across collections. Independent calendar verification requires a different source.
+- [IMMA1, pp. 48–49](https://rainbow.ldeo.columbia.edu/~alexeyk/ICOADS/R3.0/docs/R3.0-imma1.pdf#page=48) specifies UTC date and hour fields. TI describes time precision. It cannot establish whether the original calendar date was right.
+- The [DCK](https://rainbow.ldeo.columbia.edu/~alexeyk/ICOADS/R3.0/docs/R3.0-imma1.pdf#page=63) and [SID](https://rainbow.ldeo.columbia.edu/~alexeyk/ICOADS/R3.0/docs/R3.0-imma1.pdf#page=70) lists assign codes 701 and 69 to the US Maury Collection. The [TC flag](https://rainbow.ldeo.columbia.edu/~alexeyk/ICOADS/R3.0/docs/R3.0-imma1.pdf#page=75) for this collection indicates a track check by an external provider. A whole segment of shifted dates can preserve plausible speed and course.
 
 </details>
 
-## Где ещё можно проверить дату
+## Where else can we check the date?
 
-Музей китобойного промысла в Нью-Бедфорде хранит копию ещё одного журнала Oscar. В каталоге совпадают порт, имя капитана и годы рейса. Теперь нужно сверить сами записи.
+The New Bedford Whaling Museum holds a copy of another Oscar log. The catalog matches the port, captain and voyage years. We still need to compare the entries.
 
 <details>
-<summary>Карточка журнала в музее</summary>
+<summary>Museum catalog entry</summary>
 
-[Каталог New Bedford Whaling Museum, KWM 585](https://newbedford.emuseum.com/objects/333165/photocopy-of-a-journal-of-the-oscar-ship-of-fairhaven-mas) описывает копию журнала за часть рейса. Судно, порт Fairhaven, капитан William Daggett и период соответствуют AV11021. Описание музейного предмета само по себе не подтверждает дату события.
+[New Bedford Whaling Museum, KWM 585](https://newbedford.emuseum.com/objects/333165/photocopy-of-a-journal-of-the-oscar-ship-of-fairhaven-mas) describes a copy covering part of the voyage. The ship, Fairhaven port, Captain William Daggett and dates match AV11021. The description alone cannot confirm an event date.
 
 </details>

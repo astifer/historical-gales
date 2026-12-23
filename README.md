@@ -1,62 +1,62 @@
-[![Historical Gales. Один визит, две даты. На Sarah записали 21 августа, на Roscoe — 22 августа.](docs/cover.png)](https://astifer.github.io/historical-gales/)
+[![Historical Gales. One visit, two dates. The Sarah recorded August 21, the Roscoe August 22.](docs/cover.png)](https://astifer.github.io/historical-gales/)
 
-В журнале китобойного судна Roscoe за субботой 30 июля сразу идёт воскресенье 1 августа. А 28 августа наступает дважды.
+In the log of the whaler Roscoe, Saturday, July 30 goes straight to Sunday, August 1. Then August 28 happens twice.
 
-Мы восстановили календарь по записям о встречах с другими судами. В цифровом архиве AOWL широты из журнала оказались **под теми же ошибочными датами**.
+We pieced the calendar back together from accounts of encounters with other ships. In the American Offshore Whaling Logbooks archive (AOWL), we found the Roscoe’s latitudes **under the same wrong dates as in the handwritten log**.
 
-## Можно ли заметить такой сдвиг по маршруту?
+## Can a ship’s track give away a date shift?
 
-Мы сверили журнал другого китобоя, Oscar, с морским архивом ICOADS. Сначала широты лучше всего совпадали день в день. Затем для большинства записей лучше подходила широта за следующий день.
+We checked another whaler, the Oscar, against the marine archive ICOADS. At first, latitudes matched best on the same day. Then, for most entries, the next day’s latitude was closer.
 
-Алгоритм нашёл переход по одной лишь широте. А в журнале на эти дни пришлась стоянка у Мауи.
+The algorithm found the change using latitude alone. When we opened the log at that point, the Oscar was anchored off Maui.
 
-Какой дате верить, пока неясно. Хотим свериться со вторым журналом Oscar и найти независимое свидетельство об отходе судна от Лахайны.
+We still don’t know which date to trust. We’re looking for a second account of the Oscar’s departure from Lahaina and plan to check another log from the voyage.
 
-[Открыть карты, календарь и таблицы](https://astifer.github.io/historical-gales/)
+[Explore the maps, calendar and tables](https://astifer.github.io/historical-gales/)
 
-## Материалы и запуск
+## Evidence and code
 
 <details>
-<summary>Сканы журналов и записи в архивах</summary>
+<summary>Scanned logs and archive records</summary>
 
-[Журнал Roscoe за 1864 год](reports/roscoe.csv). В таблице 38 заголовков, ссылки на сканы и записи о встречах с другими судами.
+[The Roscoe’s log for 1864](reports/roscoe.csv) lists 38 headings with links to the scans and accounts of encounters with other ships.
 
-[4 октября 1837 года](https://archive.org/details/logbookofoscarba1836osca/page/n54/mode/1up) координаты Oscar совпадают с записью в ICOADS за тот же день. Позицию из [записи за 5 ноября](https://archive.org/details/logbookofoscarba1836osca/page/n56/mode/1up) мы нашли в архиве 6 ноября под номером `008XLS`. В [марте следующего года](https://archive.org/details/logbookofoscarba1836osca/page/n70/mode/1up) разница по-прежнему составляла сутки.
+On [October 4, 1837](https://archive.org/details/logbookofoscarba1836osca/page/n54/mode/1up), the Oscar’s coordinates match ICOADS on the same day. We found the position from [November 5](https://archive.org/details/logbookofoscarba1836osca/page/n56/mode/1up) under November 6, record `008XLS`. The dates were still a day apart [the following March](https://archive.org/details/logbookofoscarba1836osca/page/n70/mode/1up).
 
-[Заметки по рукописям](docs/field-notes.md) · [Второй журнал Oscar](https://newbedford.emuseum.com/objects/333165/photocopy-of-a-journal-of-the-oscar-ship-of-fairhaven-mas) · [История оцифровки](docs/sources.md)
+[Manuscript notes](docs/field-notes.md) · [Second Oscar log](https://newbedford.emuseum.com/objects/333165/photocopy-of-a-journal-of-the-oscar-ship-of-fairhaven-mas) · [Digitization history](docs/sources.md)
 
 </details>
 
 <details>
-<summary>Расчёты и проверка на других рейсах</summary>
+<summary>Calculations and checks on other voyages</summary>
 
-Для каждой записи WHOI мы сравнили широту с данными ICOADS за тот же день и за следующий. В таблице показаны медианы разницы широт в километрах. Исходные даты мы сохранили.
+For each WHOI entry, we compared latitude with ICOADS on the same day and the following day. The table shows median latitude differences in kilometers. We kept the original dates.
 
-| Участок рейса | Дат | Тот же день | Следующий день |
+| Voyage segment | Dates | Same day | Next day |
 |---|---:|---:|---:|
-| Oscar, до стоянки в 1837 году | 257 | 3,34 | 61,16 |
-| Oscar, после стоянки | 85 | 46,33 | 0,37 |
-| Howard, 30 дней после осеннего выхода в 1839 году | 22 | 57,27 | 0,37 |
-| Howard, 30 дней после весеннего выхода в 1839 году | 23 | 0,37 | 18,90 |
+| Oscar, before the 1837 stop | 257 | 3.34 | 61.16 |
+| Oscar, after the stop | 85 | 46.33 | 0.37 |
+| Howard, 30 days after leaving Maui in fall 1839 | 22 | 57.27 | 0.37 |
+| Howard, 30 days after leaving Maui in spring 1839 | 23 | 0.37 | 18.90 |
 
-У Oscar алгоритм нашёл переход между 6 и 22 октября. После стоянки сдвиг уменьшил разницу широт в 77 случаях из 85. До стоянки он увеличил её в 227 случаях из 257.
+The algorithm placed the change on the Oscar between October 6 and 22. After the stop, shifting one day reduced the latitude difference on 77 of 85 dates. Before the stop, it increased the difference on 227 of 257 dates.
 
-С учётом долготы медианное расстояние между позициями после стоянки сократилось со 116,31 до 49,76 км по 55 датам. Медианный угол между направлениями ветра уменьшился с 23° до 0,5° по 36 датам.
+Including longitude, the median distance between positions after the stop fell from 116.31 to 49.76 km across 55 dates. The median angle between wind directions fell from 23° to 0.5° across 36 dates.
 
-Мы по очереди скрывали каждый месяц и искали переход по остальным. На данных этого месяца проверяли, что точнее — одна поправка на весь рейс или две по обе стороны перехода. Ошибку свыше 100 км за день считали равной 100 км.
+We held out one month at a time and searched the remaining months for a change. On the month we’d set aside, we compared a fixed offset for the whole voyage with a model that could change the offset once. We capped each day’s error at 100 km.
 
-Только у Oscar смена поправки помогла. Средняя ошибка снизилась с 24,10 до 13,17 км. У Howard она выросла с 22,61 до 26,44 км. В остальных восьми сериях результаты совпали. По этой выборке нельзя оценить частоту ошибок в NOAA.
+Only the Oscar benefited from a change. Mean error fell from 24.10 to 13.17 km. On the Howard it rose from 22.61 to 26.44 km. The models tied on the other eight series. This sample cannot tell us how common date errors are in NOAA records.
 
-- [Метод](docs/method.md) и [40 перерывов в наблюдениях](reports/gaps.csv)
-- [Все показатели](reports/cases.csv) и [пары записей](reports/observations.csv)
-- Результаты [по рейсам](reports/validation.csv) и [по месяцам](reports/holdout.csv)
+- [Methods](docs/method.md) and [40 observation gaps](reports/gaps.csv)
+- [All measures](reports/cases.csv) and [paired entries](reports/observations.csv)
+- Results [by voyage](reports/validation.csv) and [by month](reports/holdout.csv)
 
 </details>
 
 <details>
-<summary>Как запустить анализ и проверить свои журналы</summary>
+<summary>Run the analysis and check your own logs</summary>
 
-Достаточно Python 3.10 или новее. Запускайте из корня проекта.
+You need Python 3.10 or later. Run these commands from the project root.
 
 ```sh
 python3 -m historical_gales verify
@@ -64,31 +64,31 @@ python3 -m historical_gales build
 python3 -m unittest discover -s tests -v
 ```
 
-Откройте [docs/index.html](docs/index.html) в локальной копии репозитория, чтобы посмотреть весь сайт. Команда `make pages` пересобирает его после изменения данных.
+Open [docs/index.html](docs/index.html) in your local copy to explore the site. Run `make pages` to rebuild it after changing the data.
 
-[Статья одним файлом](reports/index.html) работает без сети и JavaScript. В неё встроены график, таблицы и восемь CSV. [Снимок страницы](docs/preview.png).
+The [standalone article](reports/index.html) works offline with JavaScript disabled. It includes the chart, tables and eight CSV files. [Preview](docs/preview.png).
 
-Для отдельной сборки добавьте к `build` параметр `--out build/report`. Доступны также `make test` и `make build`.
+For a separate build, add `--out build/report` to `build`. You can also run `make test` and `make build`.
 
-Для своих журналов укажите пути к [двум CSV](data/README.md) с одинаковыми идентификаторами рейсов.
+To check your own logs, supply [two CSV files](data/README.md) with matching voyage IDs.
 
 ```sh
 python3 -m historical_gales audit data/whoi.csv data/icoads.csv --out build/audit
 ```
 
-`audit` создаёт таблицы для ваших данных, `build` собирает страницу для примеров из репозитория. Команду `historical-gales` можно установить через `python3 -m pip install .` в виртуальном окружении. Данные в пакет не входят.
+`audit` generates tables for your data. `build` creates the article for the examples in this repository. To install the `historical-gales` command, run `python3 -m pip install .` in a virtual environment. The package excludes the data.
 
-[Код анализа](historical_gales/) · [Как добавить свой случай](CONTRIBUTING.md) · [Оформление и лицензии](DESIGN.md)
+[Analysis code](historical_gales/) · [Contribute a case](CONTRIBUTING.md) · [Design and licenses](DESIGN.md)
 
 </details>
 
 <details>
-<summary>Другие расследования и открытые вопросы</summary>
+<summary>Other investigations and open questions</summary>
 
-[Шторм 22 августа 1864 года](docs/storm-1864.html). В [наблюдениях Marco Polo](data/logbooks-1864.csv) за 20–24 августа мы не нашли сдвига на сутки. Доказательств для добавления тропического циклона в HURDAT2 пока нет.
+[The storm of August 22, 1864](docs/storm-1864.html). We found no one-day shift in the [Marco Polo observations](data/logbooks-1864.csv) for August 20–24. The evidence so far falls short of what we’d need to propose a tropical cyclone for HURDAT2.
 
-[Corwin и Rodgers, 1881 год](docs/logbook-dates.md). Мы проследили, как исправляли даты 500 наблюдений. [Архив исследования](docs/logbook-dates.zip) содержит скрипты, данные по давлению и Francis Allyn, контрольные суммы SHA-256. Распакуйте архив отдельно и следуйте вложенному README. Понадобятся numpy и pandas.
+[Corwin and Rodgers, 1881](docs/logbook-dates.md). We traced date corrections to 500 observations. The [research archive](docs/logbook-dates.zip) includes scripts, pressure data, records from the Francis Allyn and SHA-256 checksums. Extract it separately and follow the enclosed README. You’ll need NumPy and pandas.
 
-Ещё ищем сводку Maury по Oscar и оригинал журнала Howard. У Howard сдвиг мог затронуть только часть рейса. Правило выберем до проверки на новых рейсах и сравним с обеими моделями. Для обеих датировок сохраняем и подтверждения, и опровержения.
+We’re still looking for the Maury abstract for the Oscar and the original Howard log. The shift on the Howard may cover only part of the voyage. We’ll choose a rule before testing new voyages and compare it with both models. We keep evidence for and against each dating.
 
 </details>

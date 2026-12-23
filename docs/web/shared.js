@@ -1,10 +1,10 @@
 "use strict";
 const el = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
-const dateText = date => new Date(date + "T00:00:00Z").toLocaleDateString("ru-RU", {
+const dateText = date => new Date(date + "T00:00:00Z").toLocaleDateString("en-US", {
   timeZone:"UTC", day:"numeric", month:"long", year:"numeric"
 });
-const km = value => Number(value).toLocaleString("ru-RU",{minimumFractionDigits:2, maximumFractionDigits:2}) + " км";
+const km = value => Number(value).toLocaleString("en-US",{minimumFractionDigits:2, maximumFractionDigits:2}) + " km";
 const byFields = (fields, row) => Object.fromEntries(fields.map((key,i)=>[key,row[i]]));
 function records(name) {
   const data = catalog[name];

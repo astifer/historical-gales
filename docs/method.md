@@ -1,81 +1,81 @@
-# Как мы нашли сдвиг на сутки
+# How we found a one-day shift
 
-В журнале Oscar координаты стоят под 5 ноября, в архиве ICOADS — под 6 ноября. Одной пары мало. Если дело в календаре, то и в соседние дни записи должны лучше совпадать со сдвигом на сутки.
+The Oscar’s log gives a position for November 5 that appears on November 6 in ICOADS. One pair tells us little. If the calendar slipped, neighboring entries should also fit better a day apart.
 
-## С чем сравнивать запись
+## What to compare
 
-Для каждого дня в журнале берём три записи того же судна из архива. Одну за этот день, одну за предыдущий и одну за следующий. Если какой-то записи нет, пропускаем день целиком. Иначе одна дата может выиграть просто потому, что для неё сохранились более полные данные.
+For each day in the log we take three archive entries for the same ship, one each for that day, the previous day and the following day. If any entry is missing, we skip the day entirely. Otherwise an offset might win simply because more records survived.
 
-Широту можно сравнить даже там, где в журнале пропущена долгота. Ветер оставляем для отдельной проверки.
+We can compare latitude even when the log omits longitude. We save wind for a separate check.
 
 <details>
-<summary>Как читать таблицы и в каких единицах считать</summary>
+<summary>Reading the tables and interpreting units</summary>
 
-1. В обоих источниках по отдельности убираем даты, на которые приходится несколько строк одного рейса. Сравниваем оставшиеся даты только при наличии всех трёх соседних записей архива.
-2. Наличие измерения проверяем отдельно для каждой метрики. При пропуске долготы широта всё ещё пригодна. Набор дат внутри одной метрики одинаков для всех трёх сдвигов.
-3. Широту переводим в километры множителем 111,195 на градус. Полное расстояние считаем по большой окружности на сфере радиуса 6371 км. Для ветра берём меньший угол между направлениями. Это различие показаний двух архивов. Истинная позиция корабля могла отличаться от обеих.
-4. Для отдельных окон в [cases.csv](../reports/cases.csv) показываем медианы. better и worse сравнивают +1 с 0, ничьи вычисляются вычитанием обоих значений из n. В [observations.csv](../reports/observations.csv) пропуск метрики означает неполную тройку, даже если одна пара доступна.
+1. In each source separately, we remove dates with multiple rows for a voyage. We compare the remaining dates only when all three archive entries are present.
+2. We check availability separately for each measure. Latitude remains usable when longitude is missing. Within each measure, all three offsets use the same dates.
+3. We convert latitude differences at 111.195 km per degree. For full positions we use great-circle distance on a sphere of radius 6,371 km. For wind we take the smaller angle between directions. These differences measure agreement between archives. The ship’s actual position could differ from both.
+4. [cases.csv](../reports/cases.csv) reports medians for selected windows. `better` and `worse` compare +1 with 0. Subtract both from `n` to count ties. In [observations.csv](../reports/observations.csv), a blank measure means an incomplete triplet even if one pair is available.
 
 </details>
 
-## В какой момент разошлись календари
+## When the calendars diverged
 
-Сначала подбираем одну поправку для всего рейса. Затем делим рейс на две части и подбираем поправку для каждой. Пробуем все места, где можно провести такую границу. Если разницы нет, оставляем одну поправку.
+First we fit one offset for the entire voyage. Then we try every possible split into two segments and fit an offset to each. If the scores tie, we keep the single offset.
 
-Так мы нашли два дня на маршруте Oscar. До 6 октября включительно лучше совпадала исходная дата. С 22 октября лучше подходил следующий день. Между ними не хватило записей, чтобы назвать точную дату перехода.
+On the Oscar, the original date worked best through October 6. The next day worked better from October 22. Too few records survived in between to pin down the day of the change.
 
 <details>
-<summary>Как перебираем границы и ограничиваем влияние описок</summary>
+<summary>Searching for a split and limiting the influence of typos</summary>
 
-На входе только разницы широт. Для каждого из трёх сдвигов строим префиксные суммы абсолютных отклонений, ограниченных сверху порогом. Перебираем границу между соседними пригодными наблюдениями, оставляя минимум 30 наблюдений с каждой стороны. Стоимость каждого разбиения равна сумме стоимостей двух частей. Время работы после сортировки линейно по числу дат.
+The search uses only latitude differences. For each offset we compute prefix sums of capped absolute differences. We try splits between consecutive usable observations with at least 30 on each side. Each split costs the sum of its two segment costs. After sorting, the search runs in linear time.
 
-Сравниваем шесть комбинаций с разными сдвигами по сторонам с тремя постоянными моделями. При равенстве выбираем постоянную. В [breaks.csv](../reports/breaks.csv) поля last и first дают крайние доступные даты вокруг перехода. Если модель постоянна, обе ячейки пусты. Выбор лучшей из нескольких моделей на тех же данных завышает ожидаемую пользу, особенно при слабом сигнале. Даже небольшой выигрыш даёт кандидата, поэтому здесь нет автоматического решения о правке.
+We compare six combinations of different offsets with three constant models. Ties favor a constant. In [breaks.csv](../reports/breaks.csv), `last` and `first` bracket the change. Both fields are blank for a constant model. Selecting the best model on the same data overstates its expected benefit, especially when the signal is weak. Even a tiny improvement creates a candidate, so we leave corrections to human review.
 
-Повторяем расчёт при порогах 20, 50, 100 и 200 км. У Oscar они дают одну границу. [Широта в рукописи](field-notes.md) помогает проверить, что данные действительно пересекаются именно в нужные дни.
+We repeat the calculation with caps of 20, 50, 100 and 200 km. All give the same interval for the Oscar. [Manuscript latitudes](field-notes.md) help verify that the entries really match on the relevant dates.
 
 </details>
 
-## Что будет, если убрать ноябрь
+## What if we leave out November?
 
-Поправку легко подобрать по уже знакомому маршруту. Поэтому мы откладывали записи за месяц, заново искали переход по остальным и проверяли результат на отложенных днях. Так прошли весь рейс месяц за месяцем.
+It’s easy to fit a familiar track. We set aside a month, searched the remaining dates for a change and checked the result on the days we’d set aside. We repeated this for every month of the voyage.
 
-У Oscar среднее расхождение по широте уменьшилось почти вдвое. У Howard результат зависел от ноября. Без него алгоритм переставал находить переход.
+The Oscar’s mean latitude difference nearly halved. The Howard’s result hinged on November. Without that month the algorithm stopped finding a change.
 
 <details>
-<summary>Расчёт по месяцам и ограничения проверки</summary>
+<summary>Monthly calculations and limitations</summary>
 
-Каждый календарный месяц по дате WHOI один раз исключаем из подбора. Заново выбираем лучшую постоянную модель и модель с возможностью одной смены на остальных датах. При нехватке 60 обучающих точек исключаем весь такой запуск. Для дат внутри интервала возможной смены границей служит его середина. Число таких дат отражено в ambiguous.
+We hold out each calendar month by WHOI date once. On the remaining dates we refit the best fixed offset and the model allowing one change. We skip a run if fewer than 60 training points remain. Within the possible transition interval we split at its midpoint. The field `ambiguous` counts dates in that interval.
 
-Для проверки используем среднее по всем оставленным дням, не среднее месячных средних. Вклад каждого дня ограничен 100 км. В [holdout.csv](../reports/holdout.csv) поля с окончанием loss — суммы, которые нужно делить на n. В [validation.csv](../reports/validation.csv) raw означает исходное число, constant — лучшую постоянную поправку, fit — модель, допускающую одну смену. Эти оценки отличаются от медиан для выбранных периодов.
+We average over all held-out days, giving each day equal weight and capping its contribution at 100 km. In [holdout.csv](../reports/holdout.csv), fields ending in `loss` are sums. Divide by `n` for means. In [validation.csv](../reports/validation.csv), `raw` uses the original date, `constant` the best fixed offset and `fit` a model allowing one change. These scores differ from the medians for selected windows.
 
-У Oscar 342 дня, из них 10 внутри неопределённого интервала при исключении октября. Если убрать целиком этот проверочный месяц, средняя ошибка уменьшается с 23,67 до 13,01 км на оставшихся 332 днях. У Howard, если убрать ноябрь, модель выбирает постоянную дату. Потери растут при проверке октября, декабря и января. У Milo для проверки хватило только одного месяца, выводы по нему слабы.
+Of the Oscar’s 342 days, ten fall in the uncertain interval when October is held out. Dropping that test month entirely leaves 332 days and a mean error reduction from 23.67 to 13.01 km. On the Howard, excluding November leads to a constant offset. Losses rise when testing October, December and January. Only one month of the Milo qualifies, so we draw little from it.
 
-Это ретроспективная проверка устойчивости. Модель может обучаться на более поздних месяцах. На границе месяцев соседние тройки используют общие строки ICOADS. Отбор рейсов проведён на полном наборе. Ветер не участвует в выборе даты, однако погода и координаты в пределах рейса зависимы. Чтобы оценить применимость метода к новым судам, нужны отдельные рейсы с независимой датировкой.
+This retrospective check tests stability. Training can include later months. Adjacent triplets can share ICOADS rows across month boundaries. We selected voyages on the full sample. Wind played no part in date selection, but weather and position within a voyage are dependent. Testing generalization requires separate voyages with independently verified dates.
 
 </details>
 
-## Почему выбрали эти рейсы
+## Why these voyages?
 
-В разных портах у судов могли быть одинаковые имена. Мы проверяли, насколько близко проходили их маршруты. У такого отбора есть слабое место. Если один календарь сдвинут с самого начала, мы можем пропустить весь рейс.
+Ships in different ports could share a name. We checked how closely their tracks followed each other. That screen can miss a whole voyage if one calendar was off from the start.
 
 <details>
-<summary>Как отбирали суда и считали перерывы</summary>
+<summary>Selecting ships and counting gaps</summary>
 
-В исходной выборке 16 пар названий. Для [анализа перерывов](../reports/gaps.csv) и проверки по месяцам оставляем серии с минимум 20 тройками и медианной разницей по широте в тот же день менее 20 км. Такой отбор может терять целиком смещённые рейсы. Пара названий ещё не доказывает идентичность судов.
+We began with 16 name pairs. For [gap analysis](../reports/gaps.csv) and monthly validation we kept series with at least 20 triplets and a median same-day latitude difference under 20 km. This can miss entirely shifted voyages. Matching names alone cannot establish identity.
 
-Соседние даты архива с одним капитаном должны отличаться на 5–36 календарных дней. Смотрим 30 дней вплоть до последнего дня перед перерывом и 30 дней начиная с первой записи после него. С каждой стороны требуется минимум шесть полных троек. Из десяти отобранных серий у восьми нашлись 40 подходящих перерывов. Окна могут пересекаться. Поле port указывает название из выписки, а не доказанный факт стоянки.
+We look for consecutive archive dates 5–36 calendar days apart under the same captain. We take 30 days ending on the last date before the gap and 30 starting on the first date after it. Each side needs at least six complete triplets. Eight of the ten selected series had 40 qualifying gaps in total. Windows can overlap. The `port` field records a name from the abstract. A port call still needs confirmation.
 
 </details>
 
-## Как восстановили календарь Roscoe
+## Reconstructing the Roscoe’s calendar
 
-Здесь нам помогли встречи в море. Один и тот же визит попал в два журнала под разными числами. День недели совпал. Мы отсчитали дни от последней среды июля и сверили их с записями соседних судов.
+Encounters at sea gave us a way to check. Two ships recorded the same visit under different dates but agreed on the weekday. We counted forward from the last Wednesday in July and checked against nearby ships’ logs.
 
-Так можно проверить дату в заголовке. Для времени отдельной вахты надо ещё узнать, когда на судне начинали новые сутки.
+This checks the heading. To date an individual watch we also need to know when the ship’s day began.
 
 <details>
-<summary>Сверка заголовков и широт с архивом AOWL</summary>
+<summary>Checking headings and latitudes against AOWL</summary>
 
-В [таблице заголовков](../reports/roscoe.csv) календарь восстановлен из последовательности от среды 27 июля 1864 года. Сверены дни недели, расхождения чисел и даты встреч в соседних журналах. У 27 заголовков число впереди на сутки, у одного ещё и неверный месяц. Сравнение широт использует 20 читаемых отметок с разницей в один день. При нескольких строках AOWL на одно число выбирается ближайшая широта. Допуск строго меньше 0,01°. Сопоставление проверяет, какое число попало в таблицу. Единой поправки для всего рейса оно не даёт.
+In the [heading table](../reports/roscoe.csv) we reconstructed the sequence from Wednesday, July 27, 1864. We checked weekdays, date discrepancies and encounters in other logs. Twenty-seven headings run a day ahead. One more also has the wrong month. The latitude comparison uses 20 legible readings offset by one day. For multiple AOWL rows on one date, we take the closest latitude. The tolerance is strictly below 0.01°. This identifies which date entered the table. It gives us no single correction for the entire voyage.
 
 </details>
