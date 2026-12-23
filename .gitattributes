@@ -1,2 +1,13 @@
 * text=auto eol=lf
 *.zip binary
+*.png binary
+/docs/web/records.js linguist-generated=true
+/docs/web/land.js linguist-vendored=true
+/docs/index.html linguist-generated=true
+/docs/calendar.html linguist-generated=true
+/docs/map.html linguist-generated=true
+/docs/storm.html linguist-generated=true
+/docs/tables.html linguist-generated=true
+/docs/reports/** linguist-generated=true
+/docs/data/** linguist-generated=true
+/reports/index.html linguist-generated=true

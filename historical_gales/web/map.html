@@ -1,0 +1,29 @@
+<div class="tool">
+<div class="eyebrow">Тихий океан &nbsp; / &nbsp; 1836–1839</div>
+<h1>Где был корабль?</h1>
+<p class="lead">Сравните позицию из журнала с двумя записями в архиве. Какая ближе — за тот же день или за следующий?</p>
+<div class="toolbar">
+<label>Судно<select id="vessel"><option>Oscar</option><option>Howard</option></select></label>
+<label>Дата в журнале<select id="day"></select></label>
+<div class="steps"><button id="back" aria-label="Предыдущая дата">←</button><button id="forward" aria-label="Следующая дата">→</button></div>
+<button id="closeup">Сравнить вблизи</button>
+</div>
+<div class="atlas">
+<div class="chart-map">
+<canvas id="ocean" aria-label="Точки ICOADS и позиция из журнала. Для выбора с клавиатуры используйте дату и кнопки навигации."></canvas>
+<div class="zoom"><button id="in" aria-label="Увеличить">+</button><button id="out" aria-label="Уменьшить">−</button><button id="home" aria-label="Показать маршрут">⌂</button></div>
+<div class="credit">Берега · <a href="https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/">Natural Earth</a></div>
+</div>
+<aside class="reading" aria-live="polite">
+<div id="position"></div>
+<div class="links" id="reference"></div>
+</aside>
+</div>
+<label class="timeline"><span id="progress"></span><input type="range" id="date-range" min="0" aria-label="Номер наблюдения"></label>
+<p class="help">Выбирайте отмеченные точки или листайте даты. Тонкая линия соединяет соседние дни в ICOADS. Разрывы оставлены там, где данных нет. Белым отмечена позиция WHOI, цветом — две архивные записи. Близкие точки могут накладываться.</p>
+<details><summary>Какие дни попали на карту</summary>
+<p>Показываем только дни, когда в WHOI есть обе координаты, а в ICOADS есть полные позиции накануне, в тот же день и назавтра. Для Howard здесь два коротких отрезка после выхода от Мауи. Весь рейс с пропусками можно посмотреть в таблицах.</p>
+<p>Расстояния между записями рассчитаны по большой окружности. Карта схематична. Совпадение координат помогает заметить сдвиг, но не устанавливает верную дату.</p>
+</details>
+</div>
+<script src="web/land.js"></script>

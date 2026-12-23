@@ -99,6 +99,10 @@ h1 span {display:block;color:var(--gold)}
 
 .cover a {color:inherit;text-decoration-color:var(--brass);text-underline-offset:.16em}
 .cover a:hover {color:var(--gold)}
+.witnesses {margin:24px 0;padding-block:20px;border-block:1px solid var(--line);color:var(--dim)}
+.witnesses div {text-align:center}
+.witnesses strong {display:block;font:400 clamp(24px,2.65vw,38px)/1.2 var(--book);color:var(--gold);margin-top:5px}
+.witnesses div+div strong,.essay strong {color:var(--foam);font-weight:400}
 figure {
   position:relative;margin:-20px auto 0;width:var(--measure);
   border-block:1px solid var(--brass);padding:27px 0 23px;
@@ -112,11 +116,10 @@ figure:after {right:0}
 h2 {font-size:clamp(34px,4.1vw,53px);margin:16px 0 22px;letter-spacing:-.022em}
 h3 {font-size:clamp(28px,3vw,35px);margin:40px 0 16px}
 figcaption h2 {font-size:clamp(31px,3.25vw,46px);max-width:960px;margin:12px 0 13px}
-figcaption em {font-style:normal;color:var(--gold)}
-figcaption p,.highlights p {font:19px/1.48 Georgia,serif;margin:0}
-.charts,.highlights {display:grid;grid-template-columns:1fr 1fr;gap:7%;position:relative}
+figure p {max-width:840px;text-wrap:pretty;font:19px/1.48 Georgia,serif;margin:0}
+.charts,.witnesses {display:grid;grid-template-columns:1fr 1fr;gap:7%;position:relative}
 .charts {margin:18px 0 15px}
-.charts:after {content:"";width:1px;position:absolute;left:50%;top:6%;bottom:0;background:var(--line)}
+.charts:after,.witnesses:after {content:"";width:1px;position:absolute;left:50%;top:6%;bottom:0;background:var(--line)}
 .charts h3 {font-size:25px;margin:0 0 9px}
 small,footer,.caption {font:14px/1.55 var(--sans);color:var(--dim)}
 small {font-size:16px;white-space:nowrap}
@@ -127,14 +130,13 @@ small {font-size:16px;white-space:nowrap}
 .same :is(span,b) {color:var(--amber)}
 .plus :is(span,b) {color:var(--foam)}
 p.caption {margin:0;text-wrap:pretty}
-.highlights {width:var(--measure);margin:32px auto 0}
-.highlights a {display:block;color:var(--gold);font:clamp(23px,2.1vw,29px)/1.18 var(--book);margin-bottom:10px;text-decoration:none}
-.highlights a:hover {text-decoration:underline}
 .ornament {justify-content:center;color:var(--gold);gap:16px;margin:48px auto 12px}
 .ornament:before,.ornament:after {content:"";height:1px;width:min(165px,26vw);background:var(--brass)}
 .essay {width:min(755px,88vw);margin:0 auto 48px;font-size:21px;line-height:1.62;
   border-top:1px solid var(--line);padding:44px 0 0;scroll-margin-top:14px}
-#oscar {border:0;padding-top:20px}
+#oscar,figure+.essay {border:0;padding-top:20px}
+figure+.essay h3 {margin-top:16px}
+.downloads {padding-top:18px}
 .essay p:not(.caption) {margin:18px 0}
 .essay p.caption,.essay details p {font:15px/1.55 var(--sans)}
 .essay .caption {margin:12px 0 25px}
@@ -177,7 +179,7 @@ footer span {font:400 22px var(--book);color:var(--ivory)}
   .cover .eyebrow {font-size:10px;letter-spacing:.1em}
   nav {gap:15px}
 
-  .charts,.highlights {gap:5%}
+  .charts,.witnesses {gap:5%}
   .charts h3 {font-size:23px}
   .bar {grid-template-columns:87px 1fr 71px}
 }
@@ -195,40 +197,41 @@ footer span {font:400 22px var(--book);color:var(--ivory)}
   }
   .cover {padding:clamp(210px,55vw,315px) 0 48px;align-items:center;text-align:center}
   .cover .eyebrow {gap:9px;letter-spacing:.09em;font-size:clamp(9px,2.5vw,11px)}
-  h1 {margin:14px 0;font-size:clamp(32px,8.7vw,56px)}
+  h1 {margin:14px 0;font-size:clamp(30px,8.3vw,56px)}
   h1 span {display:inline}
   .intro p {max-width:500px;font-size:18px;line-height:1.42}
 
   figure {padding:23px 0 18px}
   .eyebrow {font-size:10px;letter-spacing:.09em}
   figcaption h2 {font-size:clamp(26px,6.75vw,35px)}
-  .charts,.highlights {grid-template-columns:1fr;gap:20px}
-  .charts:after {display:none}
-  figcaption p,.highlights p {font-size:17px}
-  .highlights {margin:22px auto 0}
+  .charts,.witnesses {grid-template-columns:1fr;gap:20px}
+  .charts:after,.witnesses:after {display:none}
+  figure p {font-size:17px}
+  .witnesses {margin:17px auto;padding-block:14px;font-size:14px}
   .essay {font-size:19px;width:90vw;overflow-wrap:anywhere}
   .ornament {margin-top:32px}
   .bar {gap:9px}
   .mast nav {font-size:13px}
   td,th {padding:10px 7px;font-size:14px}
-  .essay>.scroll table {white-space:normal}
-  .essay>.scroll td {overflow-wrap:normal}
-  .essay>.scroll {max-height:none}
-  .essay>.scroll th {position:static;overflow-wrap:normal}
-  #oscar>.scroll tr {display:grid;grid-template-columns:auto auto;align-items:center;border-bottom:1px solid var(--line);padding:10px 0}
-  #oscar>.scroll thead {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
-  #oscar>.scroll td {padding:3px 0;border:0}
-  #oscar>.scroll td:nth-child(2) {grid-row:2;grid-column:1;color:var(--dim)}
-  #oscar>.scroll td:nth-child(4) {grid-row:2;grid-column:2;text-align:right;color:var(--dim);justify-self:end}
-  #oscar>.scroll td:nth-child(3) {grid-row:1;grid-column:2;text-align:right}
-  #oscar>.scroll td:nth-child(1):before {content:"Журнал";display:block;color:var(--gold)}
-  #oscar>.scroll td:nth-child(3):before {content:"ICOADS";display:block;color:var(--gold)}
-  #oscar>.scroll td:nth-child(4):before {content:"UID "}
+  #records>.scroll table {white-space:normal}
+  #records>.scroll td {overflow-wrap:normal}
+  #records>.scroll {max-height:none}
+  #records .scroll td {white-space:nowrap}
+  #records>.scroll th {position:static;overflow-wrap:normal}
+  #records>.scroll tr {display:grid;grid-template-columns:auto auto;align-items:center;border-bottom:1px solid var(--line);padding:10px 0}
+  #records>.scroll thead {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  #records>.scroll td {padding:3px 0;border:0}
+  #records>.scroll td:nth-child(2) {grid-row:2;grid-column:1;color:var(--dim)}
+  #records>.scroll td:nth-child(4) {grid-row:2;grid-column:2;text-align:right;color:var(--dim);justify-self:end}
+  #records>.scroll td:nth-child(3) {grid-row:1;grid-column:2;text-align:right}
+  #records>.scroll td:nth-child(1):before {content:"Журнал";display:block;color:var(--gold)}
+  #records>.scroll td:nth-child(3):before {content:"ICOADS";display:block;color:var(--gold)}
+  #records>.scroll td:nth-child(4):before {content:"UID "}
 }
 @media(max-width:380px) {
   .cover .eyebrow {gap:6px;letter-spacing:.05em}
   .mast nav {gap:8px;font-size:12px}
-  h1 {font-size:32px}
+  h1 {font-size:29px}
   .intro p {font-size:17px}
   footer {font-size:13px}
   footer span {font-size:19px}
