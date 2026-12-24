@@ -1,0 +1,57 @@
+<div class="tool">
+<div class="eyebrow">USS Rodgers &nbsp; / &nbsp; San Francisco Bay &nbsp; / &nbsp; 1881</div>
+<h1>June 10 came twice</h1>
+<p class="lead">Friday, June 10. Saturday, June 10. Sunday, June 12. The ship’s log gives two days the same date. In the pressure archive, the barometer seems to give two readings at once.</p>
+<div class="twin-days">
+<section>
+<div class="legend"><a class="fri" href="https://oldweather.s3.amazonaws.com/ow3/USS%20Rodgers/Rodgers_1881/b001of010_0016_1.jpg">Friday’s page ↗</a>
+<a class="sat" href="https://oldweather.s3.amazonaws.com/ow3/USS%20Rodgers/Rodgers_1881/b001of010_0017_1.jpg">Saturday’s page ↗</a></div>
+<svg id="barometer" role="img" aria-label="Friday’s pressure holds near 1018 hPa while Saturday’s falls to 1014. Both series have identical UTC timestamps in ISPD."></svg>
+<p class="help">Sea-level pressure in hPa. The two lines follow the <a href="https://oldweather.s3.amazonaws.com/ow3/USS%20Rodgers/Rodgers_1881/b001of010_0016_0.jpg">first</a> and <a href="https://oldweather.s3.amazonaws.com/ow3/USS%20Rodgers/Rodgers_1881/b001of010_0017_0.jpg">second</a> weather sheets. All 24 pairs have different pressures. The next 24 hours are empty for this ship.</p>
+</section>
+<section class="reading">
+<div class="eyebrow">From the shore</div>
+<h2>Which day fits?</h2>
+<p class="help">A nearby station took three readings a day. Pick a time to compare the change from one page to the next with the change on land a day apart.</p>
+<div class="steps" id="hours" aria-label="First timestamp in UTC"></div>
+<div id="change" aria-live="polite"></div>
+</section></div>
+<div class="links"><a href="tables.html?set=rodgers">All 24 pairs →</a><a href="tables.html?set=pressure_links">Both voyages →</a><a href="tables.html?set=pressure_check">Pressure checks →</a></div>
+</div>
+
+<section class="essay">
+<h2>Saturday was June 11</h2>
+<p>Someone had already spotted the date in the <a href="https://github.com/oldweather/oldWeather3/blob/df77c6eaa12b51d65fb0c239279542d35b2ca3c5/scripts/dump_events/Rodgers.out#L204">Old Weather notes</a>. But both sets of measurements still share the same times in the revised ship file and the International Surface Pressure Databank (ISPD v4.7).</p>
+<p>We compared the change in pressure between the pages with the change at station CA-042165, about 19 km away. If both pages belong to the same time, the station’s change is zero. If Saturday comes a day later, we can use its reading 24 hours later.</p>
+<p>The median gap between ship and shore changes falls from <strong>2.80 to 0.32 hPa</strong> when we move Saturday forward a day. All three times favor the later date. They cover one weather episode, so we take them as supporting evidence. The strongest clue is still the calendar.</p>
+<p>Could another pair of dates fit just as well? We tried <a href="tables.html?set=shore_windows&amp;sort=median_abs_error">all 28 starting dates</a> with complete comparisons in June. June 10 ranked first by both median and mean error. The windows overlap. This is an exploratory check.</p>
+<h3>Would it work on another day?</h3>
+<p>We kept the same station, times and 28 choices. On <a href="tables.html?set=shore_controls">seven other pairs of days</a> the archive date ranked first only twice by median error and never by mean error. We haven’t verified every one of those dates on paper. Three pressure readings can help check a date suggested by a log. We wouldn’t use this test to assign a date on its own.</p>
+<details><summary>How the two records ended up together</summary>
+<p>Old Weather revised the first weather sheet from June 9 to June 10 and retained June 10 for the second. Both now start at 09:00 UTC on June 10. The last entry on each falls at 07:59 UTC on June 11. The next page is headed <a href="https://oldweather.s3.amazonaws.com/ow3/USS%20Rodgers/Rodgers_1881/b001of010_0018_1.jpg">Sunday, June 12</a>.</p>
+<p>We compared changes because the ship reports sea-level pressure and the station reports surface pressure. A constant difference cancels out. Weather can vary across the bay. Both records come through ISPD. None of the 48 ship rows carries a skip or failure flag in the assimilation feedback. The effect on a weather reconstruction is unknown.</p>
+</details>
+</section>
+
+<section class="essay">
+<h2>What if we just delete the duplicates?</h2>
+<p>Look one day earlier. A photographer captured the same spread twice on <a href="https://oldweather.s3.amazonaws.com/ow3/USS%20Rodgers/Rodgers_1881/b001of010_0014_0.jpg">image 14</a> and <a href="https://oldweather.s3.amazonaws.com/ow3/USS%20Rodgers/Rodgers_1881/b001of010_0015_0.jpg">image 15</a>. There the <a href="tables.html?set=collision_audit&amp;q=14%2F15">24 pairs of pressures</a> all agree. Images 16 and 17 show different days. A rule that kept only one reading per time would treat these two cases alike.</p>
+<p>Across the two ships, we found 145 repeated UTC times. Some coincide with longitude changes near the date line. We kept both observations and recorded what we could see on the pages.</p>
+<p class="more"><a href="tables.html?set=collision_audit">Inspect all 145 pairs →</a> · <a href="tables.html?set=manuscript_links">Check 23 readings against the scans →</a></p>
+</section>
+<section class="essay">
+<div class="eyebrow">Corwin and Rodgers &nbsp; / &nbsp; 1881</div>
+<h2>Where did the correction go?</h2>
+<p>In 2017, Old Weather fixed how it dated some pages. We found the earlier dates in the ICOADS marine archive and the revised dates in ISPD on all 6,499 observations we could link. On 903 the two dates already agreed.</p>
+<div id="offset-months" aria-label="Linked observations by ICOADS month"></div>
+<p class="caption">Each bar covers the links in one ICOADS month. Gold marks the share dated later in ISPD. Counts include 5,575 shifts of one day and 21 of two days.</p>
+<p>We also tried matching just the ship and the time of day. In August, the pressure readings agreed exactly at 7 of 1,387 times on the same day. Looking one day ahead raised that to <strong>1,381</strong>. In July, more readings agreed on the same day. Moving every observation by a day would introduce new mistakes.</p>
+<details><summary>Why the July figures changed</summary>
+<p>Our earlier script compared hundredths of an hour with minutes. Converting both clocks to minutes recovered 56 links. Of the 1,326 links with both dates in July, 522 differ by a day. Another 40 go from July 31 to August 1. Counting by ICOADS month gives 562 of 1,366.</p>
+</details>
+<details><summary>Can we generalize this result?</summary>
+<p>We chose both ships because Old Weather had named them in a correction. Of the 6,499 links in ICOADS R3.0.0T, 6,409 also appear in R3.1.0. All retained the earlier date. Other ships show how selective this method can be. The same rules gave no unique four-way links for the Jeannette in 1881.</p>
+<p>The 21 two-day shifts come from only two spreads. Their headings agree with the revised local dates. Reproducing a pressure from a scan cannot guarantee a sound measurement. The Corwin’s August low lies about 17 hPa below both neighboring hours, and the handwritten digit is faint.</p>
+</details>
+<p class="more"><a href="https://github.com/astifer/historical-gales/blob/main/docs/pressure.md">Methods, scans and limitations ↗</a> · <a href="logbook-dates.zip">July audit ZIP ↓</a></p>
+</section>

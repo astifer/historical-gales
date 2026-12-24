@@ -167,3 +167,25 @@ label select,label input {display:block;margin-top:6px;width:100%}
   .page-calendar .steps {justify-content:space-between;gap:3px}
   .page-calendar .steps button {font-size:clamp(11px,3.2vw,14px);padding:7px}
 }
+
+.twin-days {display:grid;grid-template-columns:minmax(0,1fr) minmax(285px,32%);gap:36px;border-block:1px solid var(--brass);padding:24px 0;margin:28px 0 16px}
+.twin-days .legend {gap:24px}
+.twin-days .fri {color:var(--foam)}
+.twin-days .sat {color:var(--gold)}
+#barometer {display:block;width:100%;margin-block:16px;fill:var(--dim);font:12px var(--sans)}
+#hours {gap:6px}
+#hours button {padding:7px 12px;font-variant-numeric:tabular-nums}
+#hours [aria-pressed=true] {background:var(--gold);color:var(--abyss);border-color:var(--gold)}
+#change>div {display:flex;justify-content:space-between;font-variant-numeric:tabular-nums}
+#change strong {font:21px/1.4 var(--book);color:var(--ivory)}
+#offset-months {font:15px/2 var(--sans);font-variant-numeric:tabular-nums;margin:28px 0 10px}
+#offset-months>div {display:grid;align-items:center;grid-template-columns:40px 1fr 110px;gap:10px;text-align:right}
+#offset-months span:first-child {text-align:left}
+#offset-months>div>div {background:var(--line)}
+#offset-months>div>div>div {height:12px;background:var(--gold)}
+.page-pressure .links {margin-bottom:46px}
+@media(max-width:790px){
+  .twin-days {grid-template-columns:minmax(0,1fr);gap:10px;margin-top:20px;padding:16px 0}
+  #barometer {font-size:10px}
+  #offset-months>div {grid-template-columns:31px 1fr 93px;font-size:13px}
+}

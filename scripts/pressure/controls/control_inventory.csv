@@ -1,0 +1,7 @@
+year,early_id,late_id,deck710,ICOADS,earlier,revised,ISPD,distinct_ICOADS,distinct_earlier,distinct_revised,distinct_ISPD,same_ICOADS_earlier,same_revised_ISPD
+1881,Jeannette,Jeannette,1276,1268,1282,1261,1261,1268,1268,1254,1254,1268,1261
+1880,Jeannette,Jeannette,6429,6415,6415,6418,6418,6413,6413,6358,6358,6415,6418
+1880,Unalga_II,Unalga_II,830,822,830,0,0,821,821,0,0,822,0
+1880,Unalga_II,Yukon,830,822,830,888,1244,821,821,879,879,822,888
+1884,Bear,Bear,8306,8245,8320,8218,8218,7967,7967,4439,4439,8245,8218
+1884,Rush,Rush,1,0,0,0,0,0,0,0,0,0,0

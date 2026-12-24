@@ -1,5 +1,12 @@
 "use strict";
 const descriptions = {
+  collision_audit:"Every repeated ship timestamp in the complete revised observations also appears twice in ISPD. The labels describe evidence in the scans. Each row contains two measurements.",
+  manuscript_links:"Manual readings of barometer and attached thermometer on four spreads, compared with published pressures. The archive readings were visible to us. Image numbers refer to scans in the Old Weather series.",
+  shore_controls:"Seven other pairs of days on the Rodgers. Each rank compares the revised archive date with 28 possible starts at the same station. A rank of 1 means no other date fit better. Dates here are reference labels.",
+  shore_windows:"Each row starts at 15:00 UTC. We compare 24-hour pressure changes at the station with the changes between the two ship pages at 15:00, 22:00 and the next 05:00. Values are in hPa.",
+  rodgers:"Both weather sheets share these ISPD times. Ship pressure is reduced to sea level. The station reports surface pressure. Changes and absolute errors are in hPa. Blank cells mean no shore reading at that time.",
+  pressure_links:"Unique links across four sources. Offset equals ISPD minus ICOADS in UTC days. Minute counts from midnight UTC. Pressure is in tenths of a hPa. Each page can supply many readings.",
+  pressure_check:"Pressure was left out of the selection. Each ship and month uses the same UTC times for all three ISPD offsets. Exact means agreement to 0.1 hPa.",
   roscoe:"The manuscript date is on the left and the reconstructed date on the right. Date differences are in days, latitude differences in degrees.",
   observations:"Each WHOI entry has three ICOADS dates. A +1 offset selects the following day in ICOADS. Blank cells indicate missing data for that comparison.",
   cases:"Median differences between sources, in kilometers for latitude and distance and degrees for wind direction. Counts compare the following day with the same day.",
@@ -15,7 +22,17 @@ const descriptions = {
   whoi:"WHOI Tier 1 observations. Coordinates are in decimal degrees. Wind direction indicates where the wind came from.",
   icoads:"US Maury collection, ICOADS. Longitudes west of Greenwich are negative. The C99 date comes from the record attachment."
 };
+const pressureLabels={
+  pressure_links:{before:"Old Weather, earlier",after:"Old Weather, revised"},
+  pressure_check:{n:"Times"}
+};
 const headings={
+  archive_start:"Archive start",best_start:"Best by median",median_rank:"Rank by median",mean_rank:"Rank by mean",actual_median:"Archive gap",best_median:"Smallest gap",ship_change_15:"Ship 15:00",ship_change_22:"Ship 22:00",ship_change_05:"Ship 05:00",
+  start_date:"Start date",change_15:"15:00",change_22:"22:00",change_05:"05:00",median_abs_error:"Median gap",mean_abs_error:"Mean gap",
+  OW_page_1:"Page 1",OW_page_2:"Page 2",images:"Scans",observation:"Evidence",lat1_N:"Lat 1, °N",lat2_N:"Lat 2, °N",lon1_E:"Lon 1, °E",lon2_E:"Lon 2, °E",hPa_1:"Pressure 1",hPa_2:"Pressure 2",
+  image:"Scan",written_date:"Date on page",ship_hour:"Ship hour",ICOADS_UTC:"ICOADS UTC",ISPD_UTC:"ISPD UTC",lat_N:"Lat, °N",lon_E:"Lon, °E",attached_F:"Temperature, °F",recalculated_hPa:"Calculated, hPa",archive_hPa:"Archive, hPa",agrees_to_tenth:"Matches",
+  ICOADS_UID:"ICOADS UID",OW_page:"Old Weather page",minute_of_hour:"Minute in hour",utc_minute:"Minute of day",slp10:"Pressure × 10",ICOADS_month:"ICOADS month",lag_days:"ISPD offset, days",median_abs_hPa:"Median gap, hPa",exact:"Exact",above_5_hPa:"Over 5 hPa",
+  friday:"Friday",saturday:"Saturday",friday_skip:"Fri skipped",friday_qc:"Fri failed QC",saturday_skip:"Sat skipped",saturday_qc:"Sat failed QC",station:"Station",station_next:"Station +1 day",ship_change:"Ship change",station_change:"Station change",error_same:"Gap, same day",error_next:"Gap, next day",
   voyage:"Voyage",written:"Log",inferred:"Calendar",weekday:"Weekday",delta:"Difference, days",ddmm:"Latitude DDMM",written_error:"Log error, °",inferred_error:"Calendar error, °",note:"Event",scan:"Scan",other:"Other ship",
   day:"WHOI date",whoi:"ID WHOI",lag:"Offset, days",archive_day:"ICOADS date",uid:"UID",latitude:"Latitude, km",position:"Distance, km",direction:"Wind, °",
   start:"Start",end:"End",metric:"Measure",n:"Dates",minus:"Day before",same:"Same day",plus:"Day after",better:"Closer",worse:"Farther",
@@ -74,7 +91,7 @@ function apply(target=0) {
   fields.forEach((key,i)=>{
     const th=element(tr,"th","");
     th.setAttribute("aria-sort",i===order?(reverse?"descending":"ascending"):"none");
-    const b=element(th,"button",(headings[key]||key)+(i===order?(reverse?" ↓":" ↑"):""));
+    const b=element(th,"button",(pressureLabels[chooser.value]?.[key]||headings[key]||key)+(i===order?(reverse?" ↓":" ↑"):""));
     b.title=key;
     b.onclick=()=>{reverse=order===i&&!reverse;order=i;apply();head.querySelectorAll("button")[i].focus({preventScroll:true})};
   });
@@ -92,6 +109,11 @@ function render(target) {
       const key=fields[i];
       const td=element(tr,"td","");
       if (v.startsWith("https://archive.org/")) manuscript(td,"Open",v);
+      else if (key==="image"&&chooser.value==="manuscript_links") {
+        const stem=obj.ship==="Corwin"?"pics2%20"+v:"b001of010_"+v.padStart(4,"0");
+        const link=element(td,"a",v+" ↗");
+        link.href="https://oldweather.s3.amazonaws.com/ow3/USS%20"+obj.ship+"/"+obj.ship+"_1881/"+stem+"_0.jpg";
+      }
       else if (key==="scan_n") manuscript(td,"Scan "+v,oscarScan(obj.context_date));
       else if (key==="inferred"||key==="inferred_heading") element(td,"a",v).href="calendar.html?day="+v;
       else if (key==="day"&&obj.position) element(td,"a",v).href="map.html?ship="+shipName(obj.voyage)+"&day="+v;

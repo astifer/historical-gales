@@ -14,7 +14,7 @@ In the tables, “one day later” means comparing a November 5 log entry with N
 | Roscoe manuscript | July 31, 1864 is missing and August 28 occurs twice. Encounters with other ships provide checks | Exact civil time of individual events |
 | AOWL whaling history database | All 20 Roscoe latitudes retained the wrong date. The Francis Allyn shows a systematic shift in the opposite direction | No link to NOAA records established for either ship |
 | ICOADS marine archive | The Oscar offset relative to another manuscript persists in US Maury. The Howard has a similar stretch | Which calendar is right after departure? |
-| Inputs to the 20CRv3 weather reconstruction | Corrected Corwin and Rodgers dates reached the ISPD pressure database. The day changed on 500 rows | How often does this happen across collections? |
+| Inputs to the 20CRv3 weather reconstruction | Corrected Corwin and Rodgers dates reached the ISPD pressure database. The UTC date changed on 522 of 1,326 observations with both dates in July 1881 | How often does this happen across collections? |
 | Storm of August 22, 1864 | No one-day transfer detected in the Marco Polo digital fields we could check | This test misses errors inherited by every field |
 
 We still need the original Oscar Maury abstract, pages of the second log in New Bedford and an independent account of the departure from Lahaina. If another witness supports Maury, the first log alone cannot justify changing ICOADS. If two independent witnesses support the manuscript, we could ask for review of a specific ICOADS segment. All results below are exploratory. We make no claim of priority and have submitted no archive corrections.
@@ -253,9 +253,9 @@ Run `python3 analyze.py` on the supplied candidates.csv. Among pairs less than 2
 
 The Old Weather team found that its software sometimes assigned the wrong date when the page itself had none. The developers fixed the software and updated observations from the Corwin and the Rodgers.
 
-We took records from before and after the fix. To identify the same observation across archives we matched ship, hour, coordinates and pressure, deliberately leaving the date out.
+We took records from before and after the fix. To identify the same observation across archives we matched ship, UTC minute of day, coordinates and pressure, deliberately leaving the date out.
 
-ICOADS kept the old dates. We found the revised dates in the pressure archive ISPD. In the July sample, 500 observations moved by one day. All came from just 24 logbook pages.
+ICOADS kept the old dates. We found the revised dates in the pressure archive ISPD. With both dates in July, 522 of 1,326 observations moved by one day. All came from just 24 logbook pages.
 
 <details>
 <summary>What Old Weather fixed and what changed in the two archives</summary>
@@ -266,19 +266,27 @@ In March 2017 the [Rodgers fix description](https://github.com/oldweather/oldWea
 
 The [Corwin table](https://github.com/oldweather/oldWeather3/blob/df77c6eaa12b51d65fb0c239279542d35b2ca3c5/ICOADS3%2B/Corwin/dates.qc) and [Rodgers table](https://github.com/oldweather/oldWeather3/blob/df77c6eaa12b51d65fb0c239279542d35b2ca3c5/ICOADS3%2B/Rodgers/dates.qc) give 648 page identifiers for the available portions of the 1881 voyages. Of these, 643 have both dates. The new date is one day later in 296 cases and two days later in two. All 298 changed identifiers end in an odd hexadecimal digit. None of the 322 even identifiers with both dates shifted. This pattern belongs to these two series. Identifier parity cannot safely transfer to another archive or automate corrections.
 
+### Following the correction through 1881
+
+[Read the annual analysis](pressure.html) and [its sources and checks](pressure.md). Among 6,499 unique links, 5,575 dates advance one day and 21 advance two. The two-day group comes from two logbook spreads. We kept the original, narrower July analysis below so its results can be checked against the offline download.
+
 ### Matching July 1881 observations
 
-We selected the two ships named in the fix and one month when both were active. That lets us check a known correction but cannot estimate prevalence. We used [ICOADS R3.0.0T](https://doi.org/10.5065/D6ZS2TR3), ISPD [4.7](https://gdex.ucar.edu/datasets/d132002/) for July 1881 and Old Weather 3 IMMA versions before the March and after the July changes. We matched ship name, UTC hour, coordinates to 0.01° and pressure to 0.1 hPa, excluding the day. Each key had to be unique in all four sources. We checked uniqueness across the full voyage file for Old Weather and the July extracts for the other two, with a further regional restriction for ISPD (below). We found no ISPD UID for these ships, so these matches carry no official archive linkage. We dropped ambiguous and incomplete matches. Month boundaries, coordinate changes, missing values and duplicates can shrink the sample.
+We selected the two ships named in the fix and one month when both were active. That lets us check a known correction but cannot estimate prevalence. We used [ICOADS R3.0.0T](https://doi.org/10.5065/D6ZS2TR3), ISPD [4.7](https://gdex.ucar.edu/datasets/d132002/) for July 1881 and Old Weather 3 IMMA versions before the March and after the July changes. We matched ship name, UTC minute of day, coordinates to 0.01° and pressure to 0.1 hPa, excluding the day. Each key had to be unique in all four sources. We checked uniqueness across the full voyage file for Old Weather and the July extracts for the other two, with a further regional restriction for ISPD (below). We found no ISPD UID for these ships, so these matches carry no official archive linkage. We dropped ambiguous and incomplete matches. Month boundaries, coordinate changes, missing values and duplicates can shrink the sample.
 
 | Ship | ICOADS | ISPD sample | Unique matches | Same date | Date +1 day |
 |---|---:|---:|---:|---:|---:|
-| Corwin | 743 | 743 | 681 | 406 | 275 |
-| Rodgers | 753 | 750 | 589 | 364 | 225 |
-| Total | 1496 | 1493 | 1270 | 770 | 500 |
+| Corwin | 743 | 743 | 711 | 424 | 287 |
+| Rodgers | 753 | 750 | 615 | 380 | 235 |
+| Total | 1496 | 1493 | 1326 | 804 | 522 |
 
-In all 1,270 rows the ICOADS date matches the original Old Weather version and the ISPD date matches the revised version. All 500 shifted rows have skipped=0 and qc_fail=0. One other row was skipped. The 500 observations trace back to just 24 page identifiers in the new version. Rows from the same page are dependent.
+**Correction to our July count.** We previously reported 500 of 1,270. We had compared hundredths of an hour in [IMMA](https://rainbow.ldeo.columbia.edu/~alexeyk/ICOADS/R3.0/docs/R3.0-imma1.pdf) directly with HHMM in [ISPD](https://osdata.gdex.ucar.edu/web/datasets/d132002/docs/International_Surface_Pressure_Data_Bank_format_v11.A2.pdf). For example, 12.99 hours rounds to 12:59. Matching in minutes recovered 56 observations, including 22 with a changed date.
 
-Consider the Corwin, UID CZN79Q. ICOADS R3.0.0T gives July 1, 1881 at 00 UTC, 65.96° N, 190.24° E (169.76° W), pressure 1010.9 hPa. ISPD and the corrected version give the same fields on July 2 at 00 UTC. In [row 123 of the table](https://github.com/oldweather/oldWeather3/blob/df77c6eaa12b51d65fb0c239279542d35b2ca3c5/ICOADS3%2B/Corwin/dates.qc#L123), page 500dc366cd0db40002000ecd changed local date from June 30 to July 1. The local correction in dates.qc and the UTC date difference between archives use different reference points. Of 1,235 matched rows with a +1 day page correction, only 500 changed UTC calendar date between versions. For the other 735, UTC dates already agreed. The new version links directly to the page. The old one omits its ID. We would need the original logs to verify that every timestamp is now correct.
+**Which July?** Requiring both archive dates to fall in July excludes 40 observations that went from July 31 to August 1. Searching all of 1881 and grouping by the ICOADS date gives 562 changes among 1,366 July links. The archive below reproduces the narrower comparison.
+
+In all 1,326 rows the ICOADS date matches the original Old Weather version and the ISPD date matches the revised version. All 522 shifted rows have skipped=0 and qc_fail=0. One other row was skipped. The 522 observations trace back to just 24 page identifiers in the new version. Rows from the same page are dependent.
+
+Consider the Corwin, UID CZN79Q. ICOADS R3.0.0T gives July 1, 1881 at 00 UTC, 65.96° N, 190.24° E (169.76° W), pressure 1010.9 hPa. ISPD and the corrected version give the same fields on July 2 at 00 UTC. In [row 123 of the table](https://github.com/oldweather/oldWeather3/blob/df77c6eaa12b51d65fb0c239279542d35b2ca3c5/ICOADS3%2B/Corwin/dates.qc#L123), page 500dc366cd0db40002000ecd changed local date from June 30 to July 1. The local correction in dates.qc and the UTC date difference between archives use different reference points. Of 1,289 matched rows with a +1 day page correction, 522 changed UTC calendar date between versions. For the other 767, UTC dates already agreed. The new version links directly to the page. The old one omits its ID. We checked selected manuscript headings. Most timestamps remain unverified.
 
 </details>
 
@@ -297,9 +305,9 @@ A blanket adjustment of ship days across collections is particularly risky. [KNM
 
 ### Reproducing the analysis
 
-In `weather` run `python3 audit.py` offline. See sources.json for sources and SHA-256 hashes. pages.csv compares local dates and linked.csv contains four-way matches. The hour100 field uses hundredths of an hour, coordinates use hundredths of a degree with longitude 0–360° east, and pressure uses tenths of a hPa.
+In `weather` run `python3 audit.py` offline. See sources.json for sources and SHA-256 hashes. pages.csv compares local dates and linked.csv contains four-way matches. The utc_minute field counts minutes since midnight UTC, coordinates use hundredths of a degree with longitude 0–360° east, and pressure uses tenths of a hPa.
 
-To extract ISPD again, download [1881.tar.gz](https://data.gdex.ucar.edu/d132002/ispdv4.7_tarfiles/1881.tar.gz) and run `python3 ispd.py` with Python 3.11+ and h5py. The script selects July, north of 35° N and between 130° and 236° E. Counts refer to this window. We haven’t checked reports outside it. We extracted IMMA1 data from the specified tar starting at byte 189930496 (zero-based), length 690582 bytes. Source credits go to [ICOADS](https://doi.org/10.5065/D6ZS2TR3), [ISPD](https://doi.org/10.5065/9EYR-TY90) and Old Weather Phase 3 via the links above. The extracts and derived tables support the date checks.
+To extract ISPD again, download [1881.tar.gz](https://data.gdex.ucar.edu/d132002/ispdv4.7_tarfiles/1881.tar.gz) and run `python3 ispd.py` with Python 3.11+ and h5py. The script selects July, north of 35° N and between 130° and 236° E. Counts refer to this window. The annual check uses the entire 1881 file. We extracted IMMA1 data from the specified tar starting at byte 189930496 (zero-based), length 690582 bytes. Source credits go to [ICOADS](https://doi.org/10.5065/D6ZS2TR3), [ISPD](https://doi.org/10.5065/9EYR-TY90) and Old Weather Phase 3 via the links above. The extracts and derived tables support the date checks.
 
 </details>
 

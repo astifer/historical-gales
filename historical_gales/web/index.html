@@ -104,13 +104,14 @@
 </section>
 <section class="essay" id="sources">
 <div class="eyebrow">04 &nbsp; / &nbsp; Tracing corrections</div>
-<h2>Which archive got the fix?</h2>
-<p>The Old Weather team found that its software sometimes assigned the wrong day to undated logbook pages. They fixed the software and reprocessed entries from the Corwin and the Rodgers.</p>
-<p>We found the original dates in ICOADS. In the pressure archive ISPD, the same observations carry the revised dates.</p>
-<details><summary>How we identified the same observations</summary>
-<p>We matched two versions of Old Weather for July 1881 to ICOADS and ISPD. The records had no shared identifier. We looked for unique matches on ship, hour, coordinates and pressure, deliberately leaving out the date.</p>
-<p>Of 1,270 matched observations, 500 moved by one day. They came from just 24 logbook pages. A single correction could affect many observations.</p>
-<p>The Corwin record CZN79Q falls on July 1 in ICOADS and July 2 in ISPD. The <a href="https://github.com/oldweather/oldWeather3/blob/df77c6eaa12b51d65fb0c239279542d35b2ca3c5/ICOADS3%2B/Corwin/dates.qc#L123">Old Weather table</a> shows a correction to the local date of the page. We compared dates in Greenwich time across the archives. This tells us where the correction went. To verify the date itself, we need the manuscript.</p>
+<h2>June 10 came twice</h2>
+<p>On the USS Rodgers, Friday, June 10, 1881 gave way to <a href="https://oldweather.s3.amazonaws.com/ow3/USS%20Rodgers/Rodgers_1881/b001of010_0017_1.jpg">Saturday, June 10</a>. The pressure archive ISPD has two readings for each of 24 times. Every pair differs.</p>
+<p>A little earlier in the log, a photographer took two pictures of the same spread. Here too we found 24 pairs of readings at identical times. This time every pair agreed. Deleting repeated timestamps would erase a day of real observations along with the duplicate.</p>
+<p>The change in pressure on shore fits June 10–11 better than any other eligible June window. The test picked the archive date for only two of seven other pairs of days. We would flag these records for review and keep both readings.</p>
+<details><summary>Which archive got the date correction?</summary>
+<p>The <a href="https://github.com/oldweather/oldWeather3/commit/98805eeea570583a0171ca695ca12742f50d72eb">Old Weather team</a> fixed a page-dating problem in 2017. We matched two versions of their Corwin and Rodgers files with ICOADS R3.0.0T and ISPD v4.7 for 1881. We required a unique combination of ship, UTC minute of day, coordinates and pressure, leaving out the date.</p>
+<p>All 6,499 ICOADS dates agreed with the earlier version and all ISPD dates with the revision. In ISPD, 5,575 appeared a day later and 21 two days later. The remaining 903 dates already agreed. The two-day changes trace back to just two spreads, both with headings that support the revised local date.</p>
+<p>Our July comparison now uses minutes for both clocks. With both dates in July, 522 of 1,326 observations differ by a day. Including 40 cases that cross into August gives 562 of 1,366. The results describe two selected ships. They cannot tell us how often dates shift across the archive.</p>
 </details>
 <h3>Which date should we trust for the Oscar?</h3>
 <p>We know where the two calendars diverge. We still need the original Maury abstract, a look at the <a href="https://newbedford.emuseum.com/objects/333165/photocopy-of-a-journal-of-the-oscar-ship-of-fairhaven-mas">second Oscar log</a> and an independent account of the ship leaving Lahaina to work out which calendar was right.</p>

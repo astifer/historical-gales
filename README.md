@@ -4,6 +4,16 @@ In the log of the whaler Roscoe, Saturday, July 30 goes straight to Sunday, Augu
 
 We pieced the calendar back together from accounts of encounters with other ships. In the American Offshore Whaling Logbooks archive (AOWL), we found the Roscoe’s latitudes **under the same wrong dates as in the handwritten log**.
 
+## Two readings at once
+
+The log of the USS Rodgers says **Friday, June 10**. Turn the page and it says **Saturday, June 10**. In the pressure archive, two sets of readings share exactly the same times.
+
+A few pages earlier, the camera caught the same spread twice. There, all 24 pairs of readings match. On the pages dated June 10, every pair differs. Throwing away duplicate timestamps would cost us a day of weather.
+
+A shore station points to June 11 for Saturday. The same test picked the archived date for only two of seven other pairs of days. We would keep both readings and flag them for review.
+
+[Compare the ship’s barometer with a station on shore](https://astifer.github.io/historical-gales/pressure.html) · [Read the evidence](docs/pressure.md)
+
 ## Can a ship’s track give away a date shift?
 
 We checked another whaler, the Oscar, against the marine archive ICOADS. At first, latitudes matched best on the same day. Then, for most entries, the next day’s latitude was closer.
@@ -87,7 +97,9 @@ python3 -m historical_gales audit data/whoi.csv data/icoads.csv --out build/audi
 
 [The storm of August 22, 1864](docs/storm-1864.html). We found no one-day shift in the [Marco Polo observations](data/logbooks-1864.csv) for August 20–24. The evidence so far falls short of what we’d need to propose a tropical cyclone for HURDAT2.
 
-[Corwin and Rodgers, 1881](docs/logbook-dates.md). We traced date corrections to 500 observations. The [research archive](docs/logbook-dates.zip) includes scripts, pressure data, records from the Francis Allyn and SHA-256 checksums. Extract it separately and follow the enclosed README. You’ll need NumPy and pandas.
+[Corwin and Rodgers, 1881](docs/pressure.md). Across both voyages, 5,596 of 6,499 linked observations differ in date between ICOADS R3.0.0T and ISPD v4.7. The Old Weather team documented the problem in 2017. We checked the original pages, later ICOADS releases and other vessels.
+
+We corrected our [July analysis](docs/logbook-dates.md) to compare both clocks in minutes. Of 1,326 observations with both dates in July, 522 moved by a day. Another 40 crossed into August. [Reproduce the annual comparison](scripts/pressure/). The [research archive](docs/logbook-dates.zip) includes scripts, pressure data, records from the Francis Allyn and SHA-256 checksums. Extract it separately and follow the enclosed README. You’ll need NumPy and pandas.
 
 We’re still looking for the Maury abstract for the Oscar and the original Howard log. The shift on the Howard may cover only part of the voyage. We’ll choose a rule before testing new voyages and compare it with both models. We keep evidence for and against each dating.
 

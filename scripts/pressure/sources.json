@@ -1,0 +1,33 @@
+{
+  "Corwin.prev": {
+    "sha256": "992bab929f22f6dfc64def9ef53ef089a38022a9c5c032f33a0f2467bcdbd98f",
+    "url": "https://raw.githubusercontent.com/oldweather/oldWeather3/9e33ec7417917cebe6d02bc2a31cb6020dbcdff4/imma/Corwin.imma",
+    "bytes": 336592
+  },
+  "Corwin.new": {
+    "sha256": "d798645bd0700b55539a7c0e0708193c9296d1eafb7917dca5eabb28fbc863d0",
+    "url": "https://raw.githubusercontent.com/oldweather/oldWeather3/df77c6eaa12b51d65fb0c239279542d35b2ca3c5/imma/Corwin.imma",
+    "bytes": 426420
+  },
+  "Rodgers.prev": {
+    "sha256": "92f72895fcb46430b716b0b86bd9bf36f411a2a89b9b611d8fe8279fbf0ac8c8",
+    "url": "https://raw.githubusercontent.com/oldweather/oldWeather3/9e33ec7417917cebe6d02bc2a31cb6020dbcdff4/imma/Rodgers.imma",
+    "bytes": 468046
+  },
+  "Rodgers.new": {
+    "sha256": "9458937bd863d58a253d438d3aefc07dc94010a3ca556b4d9d7b3c843b35142b",
+    "url": "https://raw.githubusercontent.com/oldweather/oldWeather3/df77c6eaa12b51d65fb0c239279542d35b2ca3c5/imma/Rodgers.imma",
+    "bytes": 592434
+  },
+  "imma.part": {
+    "url": "https://data.gdex.ucar.edu/d548000/imma1_r3.0.0t/IMMA1_R3.0.0T_1850-1899.tar",
+    "range": "185000000-195999999",
+    "sha256": "ee9681a1815ba2ce01c82e09998b99268ee7d4bb7479b125919f75f400bb2fe2",
+    "bytes": 11000000
+  },
+  "1881.tar.gz": {
+    "url": "https://data.gdex.ucar.edu/d132002/ispdv4.7_tarfiles/1881.tar.gz",
+    "sha256": "1342240b4c414ffa60746a8decf426ffcb06ba18ea499a50817367608e224156",
+    "bytes": 159023333
+  }
+}

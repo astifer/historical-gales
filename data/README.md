@@ -85,3 +85,13 @@ SHA-256 hashes of the full files used in this version
 C99 parsing depends on the collection. Check the format before using the DCK 701 code elsewhere. The [archive report](../docs/logbook-dates.md) documents the rest of the study’s sources.
 
 </details>
+
+## The pressure records
+
+The [1881 study](../docs/pressure.md) uses five additional tables. These are derived research results. [Reproduce them](../scripts/pressure/) using the hashed archives. The voyage audit CLI uses the original whaling files.
+
+- [pressure_links.csv](pressure_links.csv) holds the unique four-source matches. Dates are UTC. The difference is ISPD minus ICOADS in days. The clock is minutes since midnight and slp10 is pressure in tenths of a hPa.
+- [pressure_check.csv](pressure_check.csv) gives counts and median absolute differences by vessel, ICOADS month and ISPD offset, without selecting on the pressure or position.
+- [rodgers.csv](rodgers.csv) gives the 24 pairs of readings. Columns marked skip and qc are ISPD assimilation feedback indicators. Three rows have shore comparisons in hPa. The second station reading is 24 hours later.
+- [shore_controls.csv](shore_controls.csv) repeats the comparison for seven other eligible starts. Ranks are one plus the number of candidates with smaller errors.
+- [shore_windows.csv](shore_windows.csv) compares that same three-value ship sequence with the station on each possible starting date in June. All three 24-hour changes must fit within June UTC.

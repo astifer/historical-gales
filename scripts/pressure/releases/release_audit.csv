@@ -1,0 +1,7 @@
+release,ship,records,absent_from_total,absent_from_release,absent_dups_gt2,absent_lz1,irf_disagreements,utc_changed,core_changed,retained_links,same,plus1,plus2,other
+3.0.0T,Corwin,3074,0,0,0,0,0,0,0,2671,504,2166,1,0
+3.0.0T,Rodgers,4293,0,0,0,0,0,0,0,3828,399,3409,20,0
+3.0.0,Corwin,3040,0,34,22,12,0,0,0,2652,500,2151,1,0
+3.0.0,Rodgers,4145,0,148,148,0,0,0,0,3757,363,3381,13,0
+3.1.0,Corwin,3040,0,34,22,12,0,0,0,2652,500,2151,1,0
+3.1.0,Rodgers,4145,0,148,148,0,0,0,0,3757,363,3381,13,0

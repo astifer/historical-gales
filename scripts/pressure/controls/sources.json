@@ -1,0 +1,75 @@
+{
+  "Jeannette.prev": {
+    "url": "https://raw.githubusercontent.com/oldweather/oldWeather3/9e33ec7417917cebe6d02bc2a31cb6020dbcdff4/imma/Jeannette.imma",
+    "bytes": 1352036,
+    "sha256": "569775d197e684114650c3a846ef450c47312d31ccf7337072b1da48380fb181"
+  },
+  "Jeannette.new": {
+    "url": "https://raw.githubusercontent.com/oldweather/oldWeather3/df77c6eaa12b51d65fb0c239279542d35b2ca3c5/imma/Jeannette.imma",
+    "bytes": 1709544,
+    "sha256": "9fe93123a2b5bd19f8e06cd382e2ae6c88db1e2745c7abc62f40bcb9bbc25ab1"
+  },
+  "Bear.1884.prev": {
+    "url": "https://raw.githubusercontent.com/oldweather/oldWeather3/9e33ec7417917cebe6d02bc2a31cb6020dbcdff4/imma/Bear.1884.imma",
+    "bytes": 914837,
+    "sha256": "bbd3fdcabfea0e06b9a283664639561d01228a0193cf13dc4ce96b096701bb14"
+  },
+  "Bear.1884.new": {
+    "url": "https://raw.githubusercontent.com/oldweather/oldWeather3/df77c6eaa12b51d65fb0c239279542d35b2ca3c5/imma/Bear.1884.imma",
+    "bytes": 1147332,
+    "sha256": "8a9fc4359f6f0cc0c32d73e26c72c0ec30c6f422502b39dc9c6ef6f992d83a60"
+  },
+  "Yukon.prev": {
+    "url": "https://raw.githubusercontent.com/oldweather/oldWeather3/9e33ec7417917cebe6d02bc2a31cb6020dbcdff4/imma/Yukon.imma",
+    "bytes": 939689,
+    "sha256": "b0f300a4a2aea12d2956b2d160cf17a86684cdf691ad2f5c0d2ce999eb325f1c"
+  },
+  "Yukon.new": {
+    "url": "https://raw.githubusercontent.com/oldweather/oldWeather3/df77c6eaa12b51d65fb0c239279542d35b2ca3c5/imma/Yukon.imma",
+    "bytes": 1158924,
+    "sha256": "6cf474f6eb2849937012512af09b08a42ede1940f0e908c74ffd5d53cc9fb176"
+  },
+  "Rush.prev": {
+    "url": "https://raw.githubusercontent.com/oldweather/oldWeather3/9e33ec7417917cebe6d02bc2a31cb6020dbcdff4/imma/Rush.imma",
+    "bytes": 330488,
+    "sha256": "9818ceb8177b86feaeafff25253257ad190ba1f01907a8acd7476274a609176c"
+  },
+  "Rush.new": {
+    "url": "https://raw.githubusercontent.com/oldweather/oldWeather3/df77c6eaa12b51d65fb0c239279542d35b2ca3c5/imma/Rush.imma",
+    "bytes": 326455,
+    "sha256": "6df3ceaf5a86b48d1e440c6849b3a99d8e0eb65a8103c11d156133bffc3ac6fe"
+  },
+  "1880.part": {
+    "url": "https://data.gdex.ucar.edu/d548000/imma1_r3.0.0t/IMMA1_R3.0.0T_1850-1899.tar",
+    "bytes": 10510848,
+    "sha256": "b2ade2fa17cc5679faf1d672852e1d192cec9371f9c83d11fb1b739655380ed1",
+    "range": "176000000-186510847"
+  },
+  "1880.tar.gz": {
+    "url": "https://data.gdex.ucar.edu/d132002/ispdv4.7_tarfiles/1880.tar.gz",
+    "bytes": 149635089,
+    "sha256": "a34c567cec6f7e08aec7d2b829323f85f14abf0c1a72a193fa9e16305818aab4"
+  },
+  "1881.part": {
+    "url": "https://data.gdex.ucar.edu/d548000/imma1_r3.0.0t/IMMA1_R3.0.0T_1850-1899.tar",
+    "bytes": 11000000,
+    "sha256": "ee9681a1815ba2ce01c82e09998b99268ee7d4bb7479b125919f75f400bb2fe2",
+    "range": "185000000-195999999"
+  },
+  "1881.tar.gz": {
+    "url": "https://data.gdex.ucar.edu/d132002/ispdv4.7_tarfiles/1881.tar.gz",
+    "bytes": 159023333,
+    "sha256": "1342240b4c414ffa60746a8decf426ffcb06ba18ea499a50817367608e224156"
+  },
+  "1884.part": {
+    "url": "https://data.gdex.ucar.edu/d548000/imma1_r3.0.0t/IMMA1_R3.0.0T_1850-1899.tar",
+    "bytes": 52077440,
+    "sha256": "11c3dfac9f2d099ae48f3459d4e7bf951e9b4ab8463f76e49841f8931b023ad0",
+    "range": "217922560-269999999"
+  },
+  "1884.tar.gz": {
+    "url": "https://data.gdex.ucar.edu/d132002/ispdv4.7_tarfiles/1884.tar.gz",
+    "bytes": 221183131,
+    "sha256": "5c27d02447a1540f44809f0de6c98a99fed982ca97b7e5057babd3d02718b47e"
+  }
+}
